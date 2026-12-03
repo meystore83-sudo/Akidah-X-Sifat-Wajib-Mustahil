@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tarik Tambang & Quiz 20 Sifat Mustahil bagi Allah Swt.</title>
+    <title>Petualangan Mengenal Sifat-Sifat Allah Swt.</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -14,10 +14,7 @@
             --warning: #f59e0b;
             --dark: #0f172a;
             --light: #f8fafc;
-            --team-a: #2563eb;
-            --team-b: #dc2626;
-            --team-c: #10b981;
-            --team-d: #8b5cf6;
+            --accent: #8b5cf6;
         }
 
         *, *::before, *::after {
@@ -62,9 +59,9 @@
         }
 
         .game-title {
-            font-size: clamp(1.8rem, 4vw, 3.5rem);
+            font-size: clamp(1.8rem, 4vw, 3.2rem);
             font-weight: 800;
-            background: linear-gradient(to right, #f87171, #fbbf24, #60a5fa);
+            background: linear-gradient(to right, #f87171, #fbbf24, #34d399, #60a5fa);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             margin-bottom: 10px;
@@ -81,7 +78,7 @@
         .game-subtitle {
             font-size: 1.1rem;
             color: #cbd5e1;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
             font-weight: 600;
         }
 
@@ -90,7 +87,7 @@
             gap: 20px;
             justify-content: center;
             flex-wrap: wrap;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
             width: 100%;
             max-width: 900px;
         }
@@ -99,7 +96,7 @@
             background: rgba(255, 255, 255, 0.05);
             border: 2px solid rgba(255, 255, 255, 0.15);
             border-radius: 20px;
-            padding: 25px;
+            padding: 22px;
             flex: 1;
             min-width: 280px;
             backdrop-filter: blur(10px);
@@ -114,7 +111,7 @@
         }
 
         .mode-card h3 {
-            font-size: 1.3rem;
+            font-size: 1.25rem;
             color: #fbbf24;
             margin-bottom: 10px;
             display: flex;
@@ -123,7 +120,7 @@
         }
 
         .mode-card p {
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             color: #94a3b8;
             margin-bottom: 15px;
         }
@@ -158,7 +155,7 @@
 
         .btn-group {
             display: flex;
-            gap: 15px;
+            gap: 12px;
             justify-content: center;
             flex-wrap: wrap;
         }
@@ -167,8 +164,8 @@
             background: linear-gradient(135deg, #10b981 0%, #059669 100%);
             color: white;
             border: none;
-            padding: 12px 28px;
-            font-size: 1rem;
+            padding: 12px 24px;
+            font-size: 0.95rem;
             font-weight: 700;
             border-radius: 50px;
             cursor: pointer;
@@ -191,6 +188,10 @@
         .btn-warning {
             background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
             box-shadow: 0 8px 20px rgba(245, 158, 11, 0.4);
+        }
+        .btn-info {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
         }
 
         /* HEADER GAME & UTILITY */
@@ -302,7 +303,7 @@
             100% { transform: translateX(-100%); }
         }
 
-        /* TARIK TAMBANG ARENA */
+        /* TUG OF WAR ARENA */
         .tug-of-war-arena {
             width: 100%;
             background: rgba(30, 41, 59, 0.7);
@@ -322,8 +323,8 @@
             margin: 5px 50px;
         }
 
-        .win-line-left { position: absolute; left: 10%; top: 0; bottom: 0; width: 4px; background: var(--team-a); }
-        .win-line-right { position: absolute; right: 10%; top: 0; bottom: 0; width: 4px; background: var(--team-b); }
+        .win-line-left { position: absolute; left: 10%; top: 0; bottom: 0; width: 4px; background: #2563eb; }
+        .win-line-right { position: absolute; right: 10%; top: 0; bottom: 0; width: 4px; background: #dc2626; }
 
         .rope {
             width: 100%;
@@ -389,7 +390,7 @@
             margin-bottom: 15px;
         }
 
-        .mission-title h3 { font-size: 1.3rem; color: #f87171; }
+        .mission-title h3 { font-size: 1.3rem; color: #fbbf24; }
         .mission-title p { color: #94a3b8; font-size: 0.85rem; }
 
         /* FLYING BALLOONS */
@@ -405,8 +406,8 @@
 
         .flying-balloon {
             position: absolute;
-            width: 60px;
-            height: 75px;
+            width: 65px;
+            height: 80px;
             border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
             cursor: pointer;
             display: flex;
@@ -473,7 +474,7 @@
 
         .option-btn:hover {
             background: rgba(255, 255, 255, 0.12);
-            border-color: #f87171;
+            border-color: #fbbf24;
         }
 
         .option-btn.correct { background: rgba(16, 185, 129, 0.3) !important; border-color: #10b981 !important; }
@@ -496,16 +497,17 @@
             min-height: 250px;
         }
 
-        .drop-column h4 { text-align: center; margin-bottom: 12px; color: #f87171; }
+        .drop-column h4 { text-align: center; margin-bottom: 12px; color: #fbbf24; }
 
         .drag-item {
-            background: rgba(239, 68, 68, 0.2);
-            border: 2px solid #ef4444;
+            background: rgba(59, 130, 246, 0.2);
+            border: 2px solid #3b82f6;
             padding: 10px 14px;
             border-radius: 10px;
             cursor: grab;
             font-weight: 600;
             margin-bottom: 8px;
+            font-size: 0.9rem;
         }
 
         .drop-target {
@@ -513,11 +515,12 @@
             border: 2px dashed rgba(255, 255, 255, 0.2);
             padding: 10px;
             border-radius: 10px;
-            min-height: 45px;
+            min-height: 48px;
             margin-bottom: 8px;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            font-size: 0.88rem;
         }
 
         .drop-target.drag-over { background: rgba(16, 185, 129, 0.2); border-color: #10b981; }
@@ -537,7 +540,7 @@
         .letter-tile, .answer-slot {
             width: 42px; height: 42px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; cursor: pointer;
         }
-        .letter-tile { background: linear-gradient(135deg, #ef4444 0%, #991b1b 100%); border: 2px solid rgba(255,255,255,0.3); }
+        .letter-tile { background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); border: 2px solid rgba(255,255,255,0.3); }
         .letter-tile.used { opacity: 0.3; pointer-events: none; }
         .answer-slot { background: rgba(255, 255, 255, 0.05); border: 2px dashed rgba(255, 255, 255, 0.3); color: #34d399; }
 
@@ -545,7 +548,7 @@
         .connect-container { display: flex; justify-content: space-between; width: 100%; max-width: 850px; position: relative; gap: 60px; }
         .connect-column { display: flex; flex-direction: column; gap: 10px; flex: 1; z-index: 2; }
         .connect-item {
-            background: rgba(15, 23, 42, 0.8); border: 2px solid rgba(255, 255, 255, 0.2); padding: 10px; border-radius: 10px; cursor: pointer; text-align: center; font-weight: 600;
+            background: rgba(15, 23, 42, 0.8); border: 2px solid rgba(255, 255, 255, 0.2); padding: 10px; border-radius: 10px; cursor: pointer; text-align: center; font-weight: 600; font-size: 0.9rem;
         }
         .connect-item.selected { border-color: #34d399; background: rgba(52, 211, 153, 0.2); }
         .connect-item.connected { border-color: #10b981; background: rgba(16, 185, 129, 0.2); }
@@ -554,7 +557,7 @@
         /* MYSTERY BOX */
         .mystery-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; width: 100%; max-width: 800px; }
         .mystery-box {
-            background: linear-gradient(135deg, #ef4444 0%, #991b1b 100%); border: 2px solid rgba(255, 255, 255, 0.3); border-radius: 12px; height: 80px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer;
+            background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); border: 2px solid rgba(255, 255, 255, 0.3); border-radius: 12px; height: 80px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer;
         }
         .mystery-box.opened { background: rgba(15, 23, 42, 0.6); opacity: 0.5; cursor: default; }
 
@@ -564,7 +567,7 @@
         }
         .modal-overlay.active { display: flex; }
         .modal-card {
-            background: #1e293b; border: 2px solid rgba(255, 255, 255, 0.15); border-radius: 20px; padding: 25px; width: 100%; max-width: 550px; text-align: center;
+            background: #1e293b; border: 2px solid rgba(255, 255, 255, 0.15); border-radius: 20px; padding: 25px; width: 100%; max-width: 650px; text-align: center; max-height: 90vh; overflow-y: auto;
         }
 
         .feedback-popup {
@@ -590,6 +593,36 @@
 
         .dashboard-table th { background: rgba(255, 255, 255, 0.08); color: #fbbf24; }
 
+        /* RINGKASAN MATERI STYLES */
+        .summary-section {
+            text-align: left;
+            margin-bottom: 20px;
+            background: rgba(15,23,42,0.6);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .summary-section h3 {
+            color: #fbbf24;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            border-bottom: 1px dashed rgba(255,255,255,0.2);
+            padding-bottom: 4px;
+        }
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .summary-card {
+            background: rgba(255,255,255,0.05);
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+        }
+        .summary-card strong { color: #34d399; }
+
         /* CONFETTI */
         #confetti-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1500; }
 
@@ -609,13 +642,85 @@
         <span id="feedback-text">Jawaban Benar! +10 Poin</span>
     </div>
 
+    <!-- MATERI MODAL -->
+    <div class="modal-overlay" id="material-modal">
+        <div class="modal-card" style="max-width: 850px;">
+            <h2>📖 RINGKASAN MATERI SIFAT ALLAH SWT.</h2>
+            <p style="font-size: 0.85rem; color: #cbd5e1; margin-bottom: 15px;">Mengenal keagungan Allah Swt. melalui Sifat Wajib, Sifat Jaiz, dan Sifat Mustahil.</p>
+            
+            <div class="summary-section">
+                <h3>📌 1. Pengertian Sifat-Sifat Allah</h3>
+                <ul style="padding-left: 20px; font-size: 0.88rem; color: #e2e8f0;">
+                    <li><strong>Sifat Wajib Allah:</strong> Sifat-sifat khusus yang pasti ada pada Allah Swt. Tidak ada satu pun makhluk yang memiliki sifat tersebut.</li>
+                    <li><strong>Sifat Jaiz Allah (1 Sifat):</strong> Sifat yang mungkin (boleh) ada atau mungkin (boleh) tidak ada pada Allah Swt. (Yaitu melakukan sesuatu atau meninggalkannya).</li>
+                    <li><strong>Sifat Mustahil Allah:</strong> Sifat yang tidak mungkin dimiliki oleh Allah Swt. karena Allah Maha Sempurna.</li>
+                </ul>
+            </div>
+
+            <div class="summary-section">
+                <h3>🛡️ 2. Pengelompokan 20 Sifat Wajib Allah</h3>
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <strong>1. Nafsiyah</strong>
+                        <p style="color:#cbd5e1;">Berhubungan khusus dengan Dzat Allah:</p>
+                        <small>• Wujūd (Ada)</small>
+                    </div>
+                    <div class="summary-card">
+                        <strong>2. Salbiyah</strong>
+                        <p style="color:#cbd5e1;">Menafikan sifat yang tak layak bagi Allah:</p>
+                        <small>• Qidam, Baqā', Mukhālafatu li al-hawādisi, Qiyāmuhu Binafsihi, Waḥdāniyah</small>
+                    </div>
+                    <div class="summary-card">
+                        <strong>3. Ma'ani</strong>
+                        <p style="color:#cbd5e1;">Sifat abstrak penambah kesempurnaan:</p>
+                        <small>• Qudrat, Irādat, 'Ilmu, Ḥayāt, Samā', Baṣar, Kalām</small>
+                    </div>
+                    <div class="summary-card">
+                        <strong>4. Ma'nawiyah</strong>
+                        <p style="color:#cbd5e1;">Kelaziman dari sifat Ma'ani:</p>
+                        <small>• Qādirun, Murīdun, 'Alīmun, Ḥayyan, Samī'un, Baṣīran, Mutakalliman</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="summary-section">
+                <h3>❌ 3. 20 Sifat Mustahil bagi Allah Swt.</h3>
+                <p style="font-size: 0.82rem; color: #cbd5e1; margin-bottom: 8px;">Kebalikan dari 20 Sifat Wajib:</p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px; font-size: 0.8rem;">
+                    <div>1. <strong>'Adam</strong> (Tiada)</div>
+                    <div>2. <strong>Huduts</strong> (Baru)</div>
+                    <div>3. <strong>Fana</strong> (Musnah)</div>
+                    <div>4. <strong>Mumatsalatu lil hawaditsi</strong> (Ada yang menyamai)</div>
+                    <div>5. <strong>Ihtiyaju lighairihi</strong> (Memerlukan yang lain)</div>
+                    <div>6. <strong>Ta'adud</strong> (Berbilang)</div>
+                    <div>7. <strong>Ajzun</strong> (Lemah)</div>
+                    <div>8. <strong>Karahah</strong> (Terpaksa)</div>
+                    <div>9. <strong>Jahlun</strong> (Bodoh)</div>
+                    <div>10. <strong>Mautun</strong> (Mati)</div>
+                    <div>11. <strong>Shamamun</strong> (Tuli)</div>
+                    <div>12. <strong>Ama</strong> (Buta)</div>
+                    <div>13. <strong>Bakamun</strong> (Bisu)</div>
+                    <div>14. <strong>'Ajizan</strong> (Zat yang lemah)</div>
+                    <div>15. <strong>Karihan</strong> (Zat yang terpaksa)</div>
+                    <div>16. <strong>Jahilan</strong> (Zat yang sangat bodoh)</div>
+                    <div>17. <strong>Mayyitan</strong> (Zat yang mati)</div>
+                    <div>18. <strong>Ashamma</strong> (Zat yang tuli)</div>
+                    <div>19. <strong>A'ma</strong> (Zat yang buta)</div>
+                    <div>20. <strong>Abkama</strong> (Zat yang bisu)</div>
+                </div>
+            </div>
+
+            <button class="btn btn-secondary" id="close-material-btn">Tutup Materi</button>
+        </div>
+    </div>
+
     <!-- PETUNJUK MODAL -->
     <div class="modal-overlay" id="instructions-modal">
         <div class="modal-card">
             <h2>❓ PETUNJUK GAME</h2>
             <div style="text-align:left; background:rgba(15,23,42,0.5); padding:15px; border-radius:12px; margin:15px 0; color:#cbd5e1; font-size:0.9rem;">
                 <ol style="padding-left:18px;">
-                    <li>Materi: <strong>20 Sifat Mustahil bagi Allah Swt.</strong></li>
+                    <li>Materi: <strong>20 Sifat Wajib, 4 Kelompok Sifat Wajib, Sifat Jaiz, & 20 Sifat Mustahil Allah Swt.</strong></li>
                     <li><strong>Mode Individu:</strong> Masukkan Nama & Kelas. Nilai Anda akan terekam secara otomatis di Dashboard Guru.</li>
                     <li><strong>Mode Kelompok:</strong> Pilih tipe kompetisi (Tarik Tambang atau Turnamen 2-4 Kelompok).</li>
                     <li>Selesaikan ke-5 Misi sebelum waktu habis. Nilai akhir dihitung berdasarkan ketepatan dan kecepatan.</li>
@@ -670,8 +775,8 @@
     <!-- 1. HOME SCREEN -->
     <div class="screen active" id="home-screen">
         <div class="arabic-subtitle">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-        <h1 class="game-title">TARIK TAMBANG & QUIZ 20 SIFAT MUSTAHIL ALLAH</h1>
-        <p class="game-subtitle">Media Pembelajaran Interaktif Akidah Akhlak</p>
+        <h1 class="game-title">PETUALANGAN MENGENAL SIFAT ALLAH SWT.</h1>
+        <p class="game-subtitle">Media Pembelajaran Interaktif Akidah Akhlak (Sifat Wajib, Jaiz & Mustahil)</p>
 
         <div class="mode-selection-container">
             <!-- INDIVIDU CARD -->
@@ -708,11 +813,12 @@
                         <option value="4">4 Kelompok</option>
                     </select>
                 </div>
-                <button class="btn" id="start-group-btn" style="width:100%; justify-content:center; margin-top:5px; background:linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);">⚔️ Main Kelompok</button>
+                <button class="btn btn-info" id="start-group-btn" style="width:100%; justify-content:center; margin-top:5px;">⚔️ Main Kelompok</button>
             </div>
         </div>
 
         <div class="btn-group">
+            <button class="btn btn-info" id="open-material-btn">📖 Ringkasan Materi</button>
             <button class="btn btn-warning" id="open-teacher-btn">👨‍🏫 Dashboard Guru</button>
             <button class="btn btn-secondary" id="instructions-btn">❓ Petunjuk</button>
         </div>
@@ -835,24 +941,43 @@
             }
         }
 
-        /* DATA BANK SOAL 20 SIFAT MUSTAHIL */
-        const bankSoalMustahil20 = [
-            { q: "Sifat mustahil bagi Allah Swt. 'Adam' memiliki arti...", options: ["A. Tiada", "B. Baru", "C. Musnah", "D. Lemah"], correct: 0 },
-            { q: "Sifat mustahil 'Huduts' bagi Allah Swt. artinya adalah...", options: ["A. Tiada", "B. Ada yang mendahului / Baru", "C. Musnah", "D. Berbilang"], correct: 1 },
+        /* DATA BANK SOAL LENGKAP (SIFAT WAJIB, JAIZ, MUSTAHIL & 4 KELOMPOK) */
+        const bankSoalLengkap = [
+            // Sifat Wajib & Arti
+            { q: "Sifat wajib bagi Allah Swt. 'Wujūd' memiliki arti...", options: ["A. Ada", "B. Terdahulu", "C. Kekal", "D. Berkuasa"], correct: 0 },
+            { q: "Sifat wajib 'Qidam' bagi Allah Swt. bermakna...", options: ["A. Kekal", "B. Terdahulu / Awal", "C. Tunggal", "D. Melihat"], correct: 1 },
+            { q: "Allah Swt. bersifat 'Baqā'' yang artinya...", options: ["A. Berdiri sendiri", "B. Musnah", "C. Kekal", "D. Maha Mengetahui"], correct: 2 },
+            { q: "Sifat 'Mukhālafatu li al-hawādisi' artinya Allah Swt. ...", options: ["A. Berbeda dengan makhluk ciptaan-Nya", "B. Berdiri sendiri", "C. Memerlukan bantuan", "D. Berbilang"], correct: 0 },
+            { q: "Sifat wajib 'Qiyāmuhu Binafsihi' memiliki arti...", options: ["A. Berdiri sendiri", "B. Berbeda dari makhluk", "C. Berkuasa", "D. Berfirman"], correct: 0 },
+            { q: "Sifat wajib 'Waḥdāniyah' bagi Allah Swt. bermakna...", options: ["A. Tunggal / Esa", "B. Terdahulu", "C. Kekal", "D. Hidup"], correct: 0 },
+            { q: "Sifat wajib 'Qudrat' artinya Allah Maha...", options: ["A. Berkehendak", "B. Berkuasa", "C. Mengetahui", "D. Mendengar"], correct: 1 },
+            { q: "Sifat wajib 'Irādat' bagi Allah Swt. berarti...", options: ["A. Berkehendak", "B. Berkuasa", "C. Berfirman", "D. Hidup"], correct: 0 },
+            { q: "Sifat wajib ''Ilmu' bermakna bahwa Allah Swt. Maha...", options: ["A. Melihat", "B. Mendengar", "C. Mengetahui", "D. Berkuasa"], correct: 2 },
+            { q: "Sifat wajib 'Ḥayāt' memiliki arti...", options: ["A. Hidup", "B. Mati", "C. Terdahulu", "D. Berfirman"], correct: 0 },
+            
+            // Kelompok Sifat Wajib
+            { q: "Sifat Wajib Allah yang hanya berhubungan dengan Dzat Allah sendiri dinamakan sifat...", options: ["A. Nafsiyah", "B. Salbiyah", "C. Ma'ani", "D. Ma'nawiyah"], correct: 0 },
+            { q: "Sifat 'Wujūd' termasuk ke dalam kelompok sifat wajib...", options: ["A. Salbiyah", "B. Nafsiyah", "C. Ma'ani", "D. Ma'nawiyah"], correct: 1 },
+            { q: "Kelompok sifat yang menafikan segala sifat yang tidak layak bagi Allah disebut sifat...", options: ["A. Ma'ani", "B. Ma'nawiyah", "C. Salbiyah", "D. Nafsiyah"], correct: 2 },
+            { q: "Berikut ini yang TERMASUK kelompok sifat Salbiyah adalah...", options: ["A. Qidam, Baqā', Mukhālafatu lil hawādisi", "B. Qudrat, Irādat, 'Ilmu", "C. Qādirun, Murīdun", "D. Wujūd"], correct: 0 },
+            { q: "Sifat-sifat abstrak yang menambah kesempurnaan pada Dzat Allah dinamakan sifat...", options: ["A. Nafsiyah", "B. Salbiyah", "C. Ma'ani", "D. Jaiz"], correct: 2 },
+            { q: "Kelaziman atau akibat langsung dari sifat Ma'ani yang selalu menyertainya adalah sifat...", options: ["A. Ma'nawiyah", "B. Salbiyah", "C. Nafsiyah", "D. Mustahil"], correct: 0 },
+
+            // Sifat Jaiz
+            { q: "Berapa jumlah Sifat Jaiz bagi Allah Swt.?", options: ["A. 20 Sifat", "B. 1 Sifat", "C. 4 Sifat", "D. 99 Sifat"], correct: 1 },
+            { q: "Pengertian dari Sifat Jaiz Allah adalah...", options: ["A. Sifat yang harus ada pada Allah", "B. Sifat yang tidak mungkin ada pada Allah", "C. Sifat yang mungkin (boleh) ada atau tidak ada pada Allah", "D. Sifat yang dimiliki oleh para malaikat"], correct: 2 },
+
+            // Sifat Mustahil
+            { q: "Sifat mustahil 'Adam' bagi Allah Swt. artinya...", options: ["A. Tiada", "B. Baru", "C. Musnah", "D. Lemah"], correct: 0 },
+            { q: "Sifat mustahil 'Huduts' bagi Allah Swt. artinya...", options: ["A. Ada yang mendahului / Baru", "B. Kekal", "C. Musnah", "D. Berbilang"], correct: 0 },
             { q: "Allah Swt. mustahil bersifat 'Fana' yang berarti...", options: ["A. Lemah", "B. Bodoh", "C. Musnah", "D. Mati"], correct: 2 },
-            { q: "Sifat mustahil 'Mumatsalatu lil hawaditsi' bagi Allah Swt. berarti...", options: ["A. Ada yang menyamai", "B. Lemah", "C. Terpaksa", "D. Berbilang"], correct: 0 },
-            { q: "Apa arti dari sifat mustahil Allah 'Ihtiyaju lighairihi'?", options: ["A. Memerlukan yang lain", "B. Berbilang", "C. Bodoh", "D. Mati"], correct: 0 },
-            { q: "Sifat mustahil 'Ta’adud' bagi Allah Swt. memiliki arti...", options: ["A. Berbilang", "B. Tuli", "C. Buta", "D. Bisu"], correct: 0 },
-            { q: "Allah Swt. mustahil bersifat 'Ajzun' yang artinya...", options: ["A. Bodoh", "B. Lemah", "C. Terpaksa", "D. Mati"], correct: 1 },
+            { q: "Sifat mustahil 'Mumatsalatu lil hawaditsi' berarti...", options: ["A. Ada yang menyamai", "B. Lemah", "C. Terpaksa", "D. Berbilang"], correct: 0 },
+            { q: "Sifat mustahil 'Ihtiyaju lighairihi' memiliki arti...", options: ["A. Memerlukan yang lain", "B. Berbilang", "C. Bodoh", "D. Mati"], correct: 0 },
+            { q: "Sifat mustahil 'Ta’adud' bagi Allah Swt. artinya...", options: ["A. Berbilang", "B. Tuli", "C. Buta", "D. Bisu"], correct: 0 },
+            { q: "Sifat mustahil 'Ajzun' bagi Allah Swt. berarti...", options: ["A. Bodoh", "B. Lemah", "C. Terpaksa", "D. Mati"], correct: 1 },
             { q: "Sifat mustahil 'Karahah' bagi Allah Swt. berarti...", options: ["A. Terpaksa", "B. Bisu", "C. Buta", "D. Tuli"], correct: 0 },
-            { q: "Sifat mustahil 'Jahlun' bagi Allah Swt. memiliki arti...", options: ["A. Lupa", "B. Bodoh", "C. Tidur", "D. Tuli"], correct: 1 },
-            { q: "Sifat mustahil 'Mautun' bagi Allah Swt. berarti...", options: ["A. Buta", "B. Tuli", "C. Mati", "D. Bisu"], correct: 2 },
-            { q: "Sifat mustahil 'Shamamun' bagi Allah Swt. artinya...", options: ["A. Tuli", "B. Buta", "C. Bisu", "D. Mati"], correct: 0 },
-            { q: "Sifat mustahil 'Ama' bagi Allah Swt. berarti...", options: ["A. Tuli", "B. Buta", "C. Bisu", "D. Bodoh"], correct: 1 },
-            { q: "Sifat mustahil 'Bakamun' bagi Allah Swt. berarti...", options: ["A. Tuli", "B. Buta", "C. Bisu", "D. Lemah"], correct: 2 },
-            { q: "Sifat mustahil 'Ajizan' bagi Allah Swt. bermakna...", options: ["A. Zat yang lemah", "B. Zat yang bodoh", "C. Zat yang mati", "D. Zat yang tuli"], correct: 0 },
-            { q: "Sifat mustahil 'Karihan' bagi Allah Swt. bermakna...", options: ["A. Zat yang terpaksa", "B. Zat yang buta", "C. Zat yang bisu", "D. Zat yang lemah"], correct: 0 },
-            { q: "Sifat mustahil 'Jahilan' bagi Allah Swt. berarti...", options: ["A. Zat yang sangat bodoh", "B. Zat yang mati", "C. Zat yang tuli", "D. Zat yang buta"], correct: 0 }
+            { q: "Sifat mustahil 'Jahlun' bagi Allah Swt. artinya...", options: ["A. Lupa", "B. Bodoh", "C. Tidur", "D. Tuli"], correct: 1 },
+            { q: "Sifat mustahil 'Mautun' bagi Allah Swt. berarti...", options: ["A. Buta", "B. Tuli", "C. Mati", "D. Bisu"], correct: 2 }
         ];
 
         /* GAME STATE */
@@ -881,6 +1006,7 @@
         const gameScreen = document.getElementById('game-screen');
         const winScreen = document.getElementById('win-screen');
         const instructionsModal = document.getElementById('instructions-modal');
+        const materialModal = document.getElementById('material-modal');
         const teacherModal = document.getElementById('teacher-dashboard-modal');
         const turnModal = document.getElementById('turn-modal');
         const gameContainer = document.getElementById('game-container');
@@ -898,6 +1024,9 @@
 
         document.getElementById('instructions-btn').addEventListener('click', () => instructionsModal.classList.add('active'));
         document.getElementById('close-instructions-btn').addEventListener('click', () => instructionsModal.classList.remove('active'));
+
+        document.getElementById('open-material-btn').addEventListener('click', () => materialModal.classList.add('active'));
+        document.getElementById('close-material-btn').addEventListener('click', () => materialModal.classList.remove('active'));
 
         document.getElementById('open-teacher-btn').addEventListener('click', () => {
             const pwd = prompt("Masukkan Kata Sandi Guru:", "");
@@ -984,7 +1113,7 @@
             gameState.mission5Round = 1;
             gameState.activeTeamIndex = 0;
 
-            shuffledQuestions = [...bankSoalMustahil20].sort(() => Math.random() - 0.5);
+            shuffledQuestions = [...bankSoalLengkap].sort(() => Math.random() - 0.5);
 
             // Configure Header Scoreboard
             headerScoreContainer.innerHTML = '';
@@ -1082,7 +1211,7 @@
                 case 1: mTitle.textContent = "MISI 1 / 5"; mDesc.textContent = "PANAH BALON TERBANG"; loadMission1(); break;
                 case 2: mTitle.textContent = "MISI 2 / 5"; mDesc.textContent = `PASANGKAN TEPAT (Ronde ${gameState.mission2Round}/4)`; loadMission2(); break;
                 case 3: mTitle.textContent = "MISI 3 / 5"; mDesc.textContent = `MENYUSUN KATA (${gameState.mission3Count + 1}/6)`; loadMission3(); break;
-                case 4: mTitle.textContent = "MISI 4 / 5"; mDesc.textContent = "KOTAK MISTERI MUSTAHIL"; loadMission4(); break;
+                case 4: mTitle.textContent = "MISI 4 / 5"; mDesc.textContent = "KOTAK MISTERI SIFAT ALLAH"; loadMission4(); break;
                 case 5: mTitle.textContent = "MISI 5 / 5"; mDesc.textContent = `HUBUNGKAN KATA (${gameState.mission5Round}/4)`; loadMission5(); break;
             }
         }
@@ -1093,7 +1222,7 @@
             gameContainer.innerHTML = `
                 <div class="mission-title">
                     <h3>🎈 MISI 1: PANAH BALON TERBANG (${gameState.mission1Count + 1} / 6)</h3>
-                    <p>Klik salah satu balon terbang untuk membuka pertanyaan!</p>
+                    <p>Klik salah satu balon terbang untuk membuka pertanyaan sifat Allah Swt.!</p>
                 </div>
                 <div class="flying-balloon-arena">
                     <div class="flying-balloon" style="left: 15%; top: 20px; background:#f87171;">🎈</div>
@@ -1189,22 +1318,22 @@
             });
         }
 
-        /* MISI 2: DRAG AND DROP */
+        /* MISI 2: DRAG AND DROP (SIFAT WAJIB, MUSTAHIL, KELOMPOK & JAIZ) */
         function loadMission2() {
             promptTeamTurn(() => {
                 const activeTeam = gameState.teams[gameState.activeTeamIndex];
                 gameContainer.innerHTML = `
                     <div class="mission-title">
-                        <h3>🧩 MISI 2: PASANGKAN SIFAT MUSTAHIL (${activeTeam.name})</h3>
-                        <p>Seret nama Sifat Mustahil di kiri ke Makna yang tepat di kanan!</p>
+                        <h3>🧩 MISI 2: PASANGKAN SIFAT & ARTI (${activeTeam.name})</h3>
+                        <p>Seret Sifat/Kelompok di kiri ke Pasangan yang tepat di kanan!</p>
                     </div>
                     <div class="drag-drop-container">
                         <div class="drop-column">
-                            <h4>SIFAT MUSTAHIL</h4>
+                            <h4>SIFAT / KELOMPOK</h4>
                             <div id="drag-items"></div>
                         </div>
                         <div class="drop-column">
-                            <h4>MAKNA / ARTI</h4>
+                            <h4>PENJELASAN / ARTI</h4>
                             <div id="drop-targets"></div>
                         </div>
                     </div>
@@ -1212,10 +1341,14 @@
                 `;
 
                 const dataPairs = [
-                    [ {id:'1', s:'Adam', a:'Tiada'}, {id:'2', s:'Huduts', a:'Baru / Ada yang mendahului'}, {id:'3', s:'Fana', a:'Musnah'} ],
-                    [ {id:'4', s:'Ajzun', a:'Lemah'}, {id:'5', s:'Jahlun', a:'Bodoh'}, {id:'6', s:'Mautun', a:'Mati'} ],
-                    [ {id:'7', s:'Shamamun', a:'Tuli'}, {id:'8', s:'Ama', a:'Buta'}, {id:'9', s:'Bakamun', a:'Bisu'} ],
-                    [ {id:'10', s:'Ta’adud', a:'Berbilang'}, {id:'11', s:'Karahah', a:'Terpaksa'}, {id:'12', s:'Ajizan', a:'Zat yang lemah'} ]
+                    // Ronde 1: Sifat Wajib & Arti
+                    [ {id:'1', s:'Wujūd', a:'Ada'}, {id:'2', s:'Qidam', a:'Terdahulu / Awal'}, {id:'3', s:'Baqā\'', a:'Kekal'} ],
+                    // Ronde 2: Kelompok Sifat Wajib
+                    [ {id:'4', s:'Nafsiyah', a:'Berhubungan khusus Dzat Allah (Wujūd)'}, {id:'5', s:'Salbiyah', a:'Menafikan sifat yang tak layak (Baqā\', Qidam)'}, {id:'6', s:'Ma\'ani', a:'Sifat abstrak penambah kesempurnaan'} ],
+                    // Ronde 3: Sifat Mustahil
+                    [ {id:'7', s:'\'Adam', a:'Tiada (Mustahil)'}, {id:'8', s:'Huduts', a:'Baru / Ada yang mendahului'}, {id:'9', s:'Fana', a:'Musnah (Mustahil)'} ],
+                    // Ronde 4: Sifat Jaiz & Sifat Mustahil Lain
+                    [ {id:'10', s:'Sifat Jaiz Allah', a:'Mungkin ada atau tidak ada bagi Allah'}, {id:'11', s:'Ajzun', a:'Lemah (Mustahil)'}, {id:'12', s:'Jahlun', a:'Bodoh (Mustahil)'} ]
                 ];
 
                 const currentSet = dataPairs[(gameState.mission2Round - 1) % dataPairs.length];
@@ -1299,12 +1432,12 @@
 
         /* MISI 3: MENYUSUN KATA */
         const scrambleWords = [
-            { w: "ADAM", c: "Sifat mustahil: Tiada" },
-            { w: "FANA", c: "Sifat mustahil: Musnah" },
-            { w: "AJZUN", c: "Sifat mustahil: Lemah" },
-            { w: "JAHLUN", c: "Sifat mustahil: Bodoh" },
-            { w: "MAUTUN", c: "Sifat mustahil: Mati" },
-            { w: "TAADUD", c: "Sifat mustahil: Berbilang" }
+            { w: "WUJUD", c: "Sifat Wajib: Ada" },
+            { w: "QIDAM", c: "Sifat Wajib: Terdahulu / Awal" },
+            { w: "BAQA", c: "Sifat Wajib: Kekal" },
+            { w: "ADAM", c: "Sifat Mustahil: Tiada" },
+            { w: "FANA", c: "Sifat Mustahil: Musnah" },
+            { w: "JAIZ", c: "Sifat Boleh bagi Allah (1 Sifat)" }
         ];
 
         function loadMission3() {
@@ -1394,7 +1527,7 @@
             stopTimer();
             gameContainer.innerHTML = `
                 <div class="mission-title">
-                    <h3>🎁 MISI 4: KOTAK MISTERI MUSTAHIL</h3>
+                    <h3>🎁 MISI 4: KOTAK MISTERI SIFAT ALLAH</h3>
                     <p>Pilih kotak bernomor untuk menjawab soal rahasia!</p>
                 </div>
                 <div class="mystery-grid" id="mystery-grid"></div>
@@ -1410,7 +1543,7 @@
                     box.onclick = () => {
                         promptTeamTurn(() => {
                             gameState.mission4Opened.push(i);
-                            const qObj = shuffledQuestions[(i + 3) % shuffledQuestions.length];
+                            const qObj = shuffledQuestions[(i + 2) % shuffledQuestions.length];
                             loadQuestionModal(qObj, () => {
                                 if (gameState.mission4Opened.length >= 4) { gameState.currentMission = 5; loadMission(); }
                                 else { loadMission4(); }
@@ -1429,7 +1562,7 @@
                 gameContainer.innerHTML = `
                     <div class="mission-title">
                         <h3>🔗 MISI 5: MENGHUBUNGKAN KATA (${activeTeam.name})</h3>
-                        <p>Klik sifat di kiri, lalu klik makna yang sesuai di kanan!</p>
+                        <p>Klik sifat di kiri, lalu klik penjelasan/arti yang sesuai di kanan!</p>
                     </div>
                     <div class="connect-container" id="connect-container">
                         <svg id="connect-svg"></svg>
@@ -1440,10 +1573,10 @@
                 `;
 
                 const pairsList = [
-                    [{id:'1', l:'Adam', r:'Tiada'}, {id:'2', l:'Fana', r:'Musnah'}],
-                    [{id:'3', l:'Ajzun', r:'Lemah'}, {id:'4', l:'Jahlun', r:'Bodoh'}],
-                    [{id:'5', l:'Mautun', r:'Mati'}, {id:'6', l:'Ama', r:'Buta'}],
-                    [{id:'7', l:'Shamamun', r:'Tuli'}, {id:'8', l:'Bakamun', r:'Bisu'}]
+                    [{id:'1', l:'Wujūd', r:'Ada (Sifat Wajib)'}, {id:'2', l:'\'Adam', r:'Tiada (Sifat Mustahil)'}],
+                    [{id:'3', l:'Qidam', r:'Terdahulu (Sifat Wajib)'}, {id:'4', l:'Huduts', r:'Baru (Sifat Mustahil)'}],
+                    [{id:'5', l:'Baqā\'', r:'Kekal (Sifat Wajib)'}, {id:'6', l:'Fana', r:'Musnah (Sifat Mustahil)'}],
+                    [{id:'7', l:'Sifat Salbiyah', r:'Menafikan sifat tak layak'}, {id:'8', l:'Sifat Ma\'ani', r:'Sifat penambah kesempurnaan'}]
                 ];
 
                 const pairs = pairsList[(gameState.mission5Round - 1) % pairsList.length];
@@ -1581,7 +1714,7 @@
                 // Find Winner
                 let sorted = [...gameState.teams].sort((a,b) => b.score - a.score);
                 winTitle.textContent = `🏆 ${sorted[0].name} MENANG!`;
-                winSub.textContent = `Pemenang Kompetisi 20 Sifat Mustahil Allah`;
+                winSub.textContent = `Pemenang Petualangan Mengenal Sifat Allah Swt.`;
 
                 sorted.forEach(t => {
                     const row = document.createElement('div');
@@ -1598,7 +1731,7 @@
         }
 
         function saveResultToStorage() {
-            let records = JSON.parse(localStorage.getItem('mustahil_20_records') || '[]');
+            let records = JSON.parse(localStorage.getItem('sifat_allah_records') || '[]');
             const now = new Date().toLocaleString('id-ID');
 
             if (gameState.mode === 'solo') {
@@ -1625,14 +1758,14 @@
                 });
             }
 
-            localStorage.setItem('mustahil_20_records', JSON.stringify(records));
+            localStorage.setItem('sifat_allah_records', JSON.stringify(records));
         }
 
         /* TEACHER DASHBOARD LOGIC */
         function renderTeacherDashboard() {
             const body = document.getElementById('teacher-table-body');
             body.innerHTML = '';
-            let records = JSON.parse(localStorage.getItem('mustahil_20_records') || '[]');
+            let records = JSON.parse(localStorage.getItem('sifat_allah_records') || '[]');
 
             if (records.length === 0) {
                 body.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#94a3b8;">Belum ada data nilai tersimpan.</td></tr>`;
@@ -1656,7 +1789,7 @@
         }
 
         document.getElementById('export-data-btn').onclick = () => {
-            let records = JSON.parse(localStorage.getItem('mustahil_20_records') || '[]');
+            let records = JSON.parse(localStorage.getItem('sifat_allah_records') || '[]');
             if (records.length === 0) { alert("Tidak ada data untuk diekspor!"); return; }
 
             let csvContent = "data:text/csv;charset=utf-8,No,Nama/Kelompok,Kelas/Tipe,Skor,Benar,Salah,Tanggal\n";
@@ -1667,7 +1800,7 @@
             const encodedUri = encodeURI(csvContent);
             const link = document.createElement("a");
             link.setAttribute("href", encodedUri);
-            link.setAttribute("download", `Rekap_Nilai_20_Sifat_Mustahil_${new Date().toISOString().slice(0,10)}.csv`);
+            link.setAttribute("download", `Rekap_Nilai_Sifat_Allah_${new Date().toISOString().slice(0,10)}.csv`);
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
@@ -1675,7 +1808,7 @@
 
         document.getElementById('clear-data-btn').onclick = () => {
             if (confirm("Apakah Anda yakin ingin menghapus semua rekap nilai siswa?")) {
-                localStorage.removeItem('mustahil_20_records');
+                localStorage.removeItem('sifat_allah_records');
                 renderTeacherDashboard();
             }
         };
