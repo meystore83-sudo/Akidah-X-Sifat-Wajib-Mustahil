@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tarik Tambang 20 Sifat Mustahil bagi Allah - Game Edukasi Interaktif</title>
+    <title>Tarik Tambang & Quiz 20 Sifat Mustahil bagi Allah Swt.</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -12,10 +12,12 @@
             --secondary: #3b82f6;
             --danger: #ef4444;
             --warning: #f59e0b;
-            --dark: #1e293b;
+            --dark: #0f172a;
             --light: #f8fafc;
             --team-a: #2563eb;
             --team-b: #dc2626;
+            --team-c: #10b981;
+            --team-d: #8b5cf6;
         }
 
         *, *::before, *::after {
@@ -60,7 +62,7 @@
         }
 
         .game-title {
-            font-size: clamp(2rem, 4vw, 4rem);
+            font-size: clamp(1.8rem, 4vw, 3.5rem);
             font-weight: 800;
             background: linear-gradient(to right, #f87171, #fbbf24, #60a5fa);
             -webkit-background-clip: text;
@@ -71,9 +73,9 @@
 
         .arabic-subtitle {
             font-family: 'Amiri', serif;
-            font-size: 1.6rem;
+            font-size: 1.8rem;
             color: #fbbf24;
-            margin-bottom: 15px;
+            margin-bottom: 10px;
         }
 
         .game-subtitle {
@@ -83,43 +85,75 @@
             font-weight: 600;
         }
 
-        .home-avatars {
+        .mode-selection-container {
             display: flex;
+            gap: 20px;
             justify-content: center;
-            gap: 40px;
+            flex-wrap: wrap;
             margin-bottom: 30px;
+            width: 100%;
+            max-width: 900px;
         }
 
-        .home-avatar-card {
+        .mode-card {
             background: rgba(255, 255, 255, 0.05);
-            border: 2px solid rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.15);
             border-radius: 20px;
-            padding: 15px;
-            width: 160px;
+            padding: 25px;
+            flex: 1;
+            min-width: 280px;
             backdrop-filter: blur(10px);
             box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-            animation: float 3s ease-in-out infinite;
+            transition: all 0.3s ease;
+            text-align: left;
         }
 
-        .home-avatar-card.team-b {
-            animation-delay: 1.5s;
+        .mode-card:hover {
+            border-color: #fbbf24;
+            transform: translateY(-5px);
         }
 
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-8px); }
+        .mode-card h3 {
+            font-size: 1.3rem;
+            color: #fbbf24;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
-        .home-avatar-card img {
-            width: 100px;
-            height: 100px;
-            object-fit: contain;
-            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.4));
+        .mode-card p {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            margin-bottom: 15px;
         }
 
-        .home-avatar-card h3 {
-            margin-top: 10px;
-            font-size: 1rem;
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            margin-bottom: 4px;
+            color: #cbd5e1;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(15, 23, 42, 0.8);
+            color: white;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.4);
         }
 
         .btn-group {
@@ -133,45 +167,46 @@
             background: linear-gradient(135deg, #10b981 0%, #059669 100%);
             color: white;
             border: none;
-            padding: 14px 30px;
-            font-size: 1.1rem;
+            padding: 12px 28px;
+            font-size: 1rem;
             font-weight: 700;
             border-radius: 50px;
             cursor: pointer;
-            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
             transition: all 0.3s ease;
             display: inline-flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
 
         .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 35px rgba(16, 185, 129, 0.6);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(16, 185, 129, 0.6);
         }
 
         .btn-secondary {
             background: linear-gradient(135deg, #475569 0%, #334155 100%);
-            box-shadow: 0 10px 25px rgba(71, 85, 105, 0.4);
+            box-shadow: 0 8px 20px rgba(71, 85, 105, 0.4);
         }
-        .btn-secondary:hover {
-            box-shadow: 0 15px 35px rgba(71, 85, 105, 0.6);
+        .btn-warning {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.4);
         }
 
-        /* HEADER GAME & UTILITY CONTROLS */
+        /* HEADER GAME & UTILITY */
         .game-header {
             width: 100%;
             background: rgba(15, 23, 42, 0.9);
             border-bottom: 2px solid rgba(255, 255, 255, 0.1);
-            padding: 12px 25px;
+            padding: 12px 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             border-radius: 0 0 20px 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
             backdrop-filter: blur(10px);
             margin-bottom: 12px;
             gap: 15px;
+            flex-wrap: wrap;
         }
 
         .top-utility-bar {
@@ -194,57 +229,27 @@
             cursor: pointer;
             transition: all 0.2s;
         }
-        .util-btn:hover {
-            background: rgba(255, 255, 255, 0.2);
-            transform: scale(1.05);
+        .util-btn:hover { background: rgba(255, 255, 255, 0.2); }
+
+        .score-board-header {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
         }
 
         .team-score-box {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 8px;
             background: rgba(255, 255, 255, 0.05);
-            padding: 8px 15px;
+            padding: 6px 12px;
             border-radius: 12px;
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        .team-score-box.team-a { border-left: 5px solid var(--team-a); }
-        .team-score-box.team-b { border-right: 5px solid var(--team-b); }
+        .team-score-box .score { font-weight: 700; color: #fbbf24; }
 
-        .team-score-box img {
-            width: 40px;
-            height: 40px;
-            object-fit: contain;
-        }
-
-        .team-info h4 {
-            font-size: 0.8rem;
-            color: #94a3b8;
-        }
-
-        .team-info .score {
-            font-size: 1.2rem;
-            font-weight: 700;
-        }
-
-        .mission-indicator {
-            text-align: center;
-        }
-
-        .mission-indicator h2 {
-            font-size: 1.2rem;
-            background: linear-gradient(to right, #fbbf24, #f59e0b);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .mission-indicator p {
-            font-size: 0.85rem;
-            color: #94a3b8;
-        }
-
-        /* TIMER BOX */
         .timer-box {
             background: rgba(239, 68, 68, 0.2);
             border: 2px solid #ef4444;
@@ -256,56 +261,48 @@
             font-weight: 700;
             font-size: 1rem;
             color: #fca5a5;
-            box-shadow: 0 0 15px rgba(239, 68, 68, 0.3);
-            margin-bottom: 12px;
         }
 
-        /* LIFELINE BAR */
-        .lifeline-bar {
+        /* LIVE SCORE TICKER */
+        .live-score-bar {
             width: 100%;
-            background: rgba(30, 41, 59, 0.8);
+            background: rgba(30, 41, 59, 0.9);
             border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
+            border-radius: 10px;
             padding: 8px 15px;
+            margin-bottom: 12px;
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            margin-bottom: 15px;
+            gap: 15px;
+            overflow: hidden;
             font-size: 0.85rem;
-            backdrop-filter: blur(5px);
         }
 
-        .lifeline-group {
+        .live-tag {
+            background: #ef4444;
+            color: white;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+        .ticker-content {
             display: flex;
-            gap: 8px;
-            align-items: center;
+            gap: 25px;
+            white-space: nowrap;
+            animation: ticker 25s linear infinite;
         }
 
-        .lifeline-btn {
-            background: rgba(245, 158, 11, 0.15);
-            border: 1px solid #f59e0b;
-            color: #fbbf24;
-            padding: 5px 10px;
-            border-radius: 8px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
+        @keyframes ticker {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
         }
 
-        .lifeline-btn:hover:not(:disabled) {
-            background: rgba(245, 158, 11, 0.3);
-            transform: translateY(-1px);
-        }
-
-        .lifeline-btn:disabled {
-            background: rgba(100, 116, 139, 0.2);
-            border-color: #475569;
-            color: #64748b;
-            cursor: not-allowed;
-        }
-
-        /* ARENA TARIK TAMBANG */
+        /* TARIK TAMBANG ARENA */
         .tug-of-war-arena {
             width: 100%;
             background: rgba(30, 41, 59, 0.7);
@@ -314,7 +311,6 @@
             padding: 12px;
             margin-bottom: 15px;
             position: relative;
-            box-shadow: inset 0 5px 15px rgba(0,0,0,0.5);
         }
 
         .tug-track {
@@ -326,25 +322,8 @@
             margin: 5px 50px;
         }
 
-        .win-line-left {
-            position: absolute;
-            left: 10%;
-            top: 0;
-            bottom: 0;
-            width: 4px;
-            background: var(--team-a);
-            box-shadow: 0 0 10px var(--team-a);
-        }
-
-        .win-line-right {
-            position: absolute;
-            right: 10%;
-            top: 0;
-            bottom: 0;
-            width: 4px;
-            background: var(--team-b);
-            box-shadow: 0 0 10px var(--team-b);
-        }
+        .win-line-left { position: absolute; left: 10%; top: 0; bottom: 0; width: 4px; background: var(--team-a); }
+        .win-line-right { position: absolute; right: 10%; top: 0; bottom: 0; width: 4px; background: var(--team-b); }
 
         .rope {
             width: 100%;
@@ -352,13 +331,12 @@
             background: #d97706;
             border-radius: 5px;
             position: relative;
-            box-shadow: 0 3px 6px rgba(0,0,0,0.4);
             background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, #b45309 10px, #b45309 20px);
         }
 
         .rope-knot {
-            width: 26px;
-            height: 26px;
+            width: 24px;
+            height: 24px;
             background: #fbbf24;
             border: 3px solid #b45309;
             border-radius: 50%;
@@ -366,18 +344,17 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.5);
-            transition: left 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transition: left 0.5s ease;
         }
 
         .avatar-tug-left, .avatar-tug-right {
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
-            width: 55px;
-            height: 55px;
+            width: 50px;
+            height: 50px;
             object-fit: contain;
-            transition: left 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), right 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transition: all 0.5s ease;
         }
 
         .avatar-tug-left { left: 2%; }
@@ -389,10 +366,9 @@
             font-size: 0.75rem;
             color: #94a3b8;
             font-weight: 600;
-            padding: 0 10px;
         }
 
-        /* GAME CONTENT CONTAINER */
+        /* MAIN GAME CONTAINER */
         .game-main-container {
             width: 100%;
             background: rgba(30, 41, 59, 0.6);
@@ -400,9 +376,8 @@
             border-radius: 20px;
             padding: 25px;
             backdrop-filter: blur(10px);
-            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
             margin-bottom: 20px;
-            min-height: 360px;
+            min-height: 380px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -414,20 +389,13 @@
             margin-bottom: 15px;
         }
 
-        .mission-title h3 {
-            font-size: 1.4rem;
-            color: #f87171;
-        }
-
-        .mission-title p {
-            color: #94a3b8;
-            font-size: 0.9rem;
-        }
+        .mission-title h3 { font-size: 1.3rem; color: #f87171; }
+        .mission-title p { color: #94a3b8; font-size: 0.85rem; }
 
         /* FLYING BALLOONS */
         .flying-balloon-arena {
             width: 100%;
-            height: 280px;
+            height: 260px;
             background: rgba(15, 23, 42, 0.5);
             border-radius: 15px;
             position: relative;
@@ -437,29 +405,22 @@
 
         .flying-balloon {
             position: absolute;
-            width: 65px;
-            height: 80px;
-            background: radial-gradient(circle at 30% 30%, #f87171, #dc2626);
+            width: 60px;
+            height: 75px;
             border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.3rem;
+            font-size: 1.2rem;
             color: white;
-            box-shadow: inset -6px -6px 12px rgba(0,0,0,0.3), 0 5px 15px rgba(0,0,0,0.3);
+            box-shadow: inset -6px -6px 12px rgba(0,0,0,0.3);
             animation: flyUp 4s ease-in-out infinite alternate;
         }
 
-        .flying-balloon:nth-child(2) { background: radial-gradient(circle at 30% 30%, #fbbf24, #d97706); animation-duration: 3.5s; }
-        .flying-balloon:nth-child(3) { background: radial-gradient(circle at 30% 30%, #60a5fa, #2563eb); animation-duration: 4.5s; }
-        .flying-balloon:nth-child(4) { background: radial-gradient(circle at 30% 30%, #f472b6, #db2777); animation-duration: 3s; }
-        .flying-balloon:nth-child(5) { background: radial-gradient(circle at 30% 30%, #34d399, #059669); animation-duration: 5s; }
-        .flying-balloon:nth-child(6) { background: radial-gradient(circle at 30% 30%, #a78bfa, #7c3aed); animation-duration: 3.8s; }
-
         @keyframes flyUp {
-            0% { transform: translateY(140px) scale(1); }
-            100% { transform: translateY(10px) scale(1.05); }
+            0% { transform: translateY(140px); }
+            100% { transform: translateY(10px); }
         }
 
         /* QUESTION BOX */
@@ -469,8 +430,7 @@
             background: rgba(15, 23, 42, 0.95);
             border: 2px solid rgba(255, 255, 255, 0.15);
             border-radius: 20px;
-            padding: 25px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            padding: 22px;
         }
 
         .question-header {
@@ -482,22 +442,11 @@
             padding-bottom: 8px;
         }
 
-        .question-team-tag {
-            padding: 5px 14px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 700;
-        }
-
-        .question-team-tag.team-a { background: rgba(37, 99, 235, 0.3); color: #93c5fd; border: 1px solid var(--team-a); }
-        .question-team-tag.team-b { background: rgba(220, 38, 38, 0.3); color: #fca5a5; border: 1px solid var(--team-b); }
-
         .question-text {
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             font-weight: 600;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             line-height: 1.4;
-            color: #f8fafc;
         }
 
         .options-grid {
@@ -509,48 +458,26 @@
         .option-btn {
             background: rgba(255, 255, 255, 0.05);
             border: 2px solid rgba(255, 255, 255, 0.1);
-            padding: 14px 18px;
+            padding: 12px 16px;
             border-radius: 12px;
             color: #f1f5f9;
-            font-size: 1rem;
+            font-size: 0.95rem;
             font-weight: 600;
             text-align: left;
             cursor: pointer;
             transition: all 0.2s ease;
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
         }
 
         .option-btn:hover {
             background: rgba(255, 255, 255, 0.12);
             border-color: #f87171;
-            transform: translateY(-2px);
         }
 
-        .option-btn.correct {
-            background: rgba(16, 185, 129, 0.3) !important;
-            border-color: #10b981 !important;
-            color: #d1fae5;
-        }
-
-        .option-btn.incorrect {
-            background: rgba(239, 68, 68, 0.3) !important;
-            border-color: #ef4444 !important;
-            color: #fee2e2;
-        }
-
-        .option-letter {
-            width: 30px;
-            height: 30px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            flex-shrink: 0;
-        }
+        .option-btn.correct { background: rgba(16, 185, 129, 0.3) !important; border-color: #10b981 !important; }
+        .option-btn.incorrect { background: rgba(239, 68, 68, 0.3) !important; border-color: #ef4444 !important; }
 
         /* DRAG AND DROP */
         .drag-drop-container {
@@ -567,24 +494,9 @@
             border-radius: 15px;
             padding: 15px;
             min-height: 250px;
-            max-height: 350px;
-            overflow-y: auto;
         }
 
-        .drop-column h4 {
-            text-align: center;
-            margin-bottom: 12px;
-            font-size: 1rem;
-            color: #f87171;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            padding-bottom: 8px;
-        }
-
-        .draggable-items, .droppable-targets {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
+        .drop-column h4 { text-align: center; margin-bottom: 12px; color: #f87171; }
 
         .drag-item {
             background: rgba(239, 68, 68, 0.2);
@@ -593,38 +505,24 @@
             border-radius: 10px;
             cursor: grab;
             font-weight: 600;
-            font-size: 0.9rem;
-            transition: all 0.2s ease;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            margin-bottom: 8px;
         }
-
-        .drag-item:active { cursor: grabbing; }
-        .drag-item.dragging { opacity: 0.5; }
 
         .drop-target {
             background: rgba(255, 255, 255, 0.05);
             border: 2px dashed rgba(255, 255, 255, 0.2);
-            padding: 10px 14px;
+            padding: 10px;
             border-radius: 10px;
             min-height: 45px;
+            margin-bottom: 8px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            font-size: 0.85rem;
-            transition: all 0.2s ease;
         }
 
-        .drop-target.drag-over {
-            background: rgba(16, 185, 129, 0.2);
-            border-color: #10b981;
-        }
+        .drop-target.drag-over { background: rgba(16, 185, 129, 0.2); border-color: #10b981; }
 
-        .drop-target.matched {
-            background: rgba(16, 185, 129, 0.25);
-            border: 2px solid #10b981;
-        }
-
-        /* SCRAMBLE / MENYUSUN KATA */
+        /* SCRAMBLE */
         .scramble-box {
             text-align: center;
             background: rgba(15, 23, 42, 0.9);
@@ -635,423 +533,70 @@
             width: 100%;
         }
 
-        .scramble-clue {
-            font-size: 1.1rem;
-            color: #fbbf24;
-            margin-bottom: 15px;
-            font-weight: 600;
+        .letter-pool, .answer-slots { display: flex; justify-content: center; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+        .letter-tile, .answer-slot {
+            width: 42px; height: 42px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; cursor: pointer;
         }
+        .letter-tile { background: linear-gradient(135deg, #ef4444 0%, #991b1b 100%); border: 2px solid rgba(255,255,255,0.3); }
+        .letter-tile.used { opacity: 0.3; pointer-events: none; }
+        .answer-slot { background: rgba(255, 255, 255, 0.05); border: 2px dashed rgba(255, 255, 255, 0.3); color: #34d399; }
 
-        .letter-pool {
-            display: flex;
-            justify-content: center;
-            gap: 8px;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-        }
-
-        .letter-tile {
-            width: 40px;
-            height: 40px;
-            background: linear-gradient(135deg, #ef4444 0%, #991b1b 100%);
-            border: 2px solid rgba(255, 255, 255, 0.3);
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.1rem;
-            font-weight: 800;
-            cursor: pointer;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-            transition: all 0.2s ease;
-        }
-
-        .letter-tile:hover {
-            transform: translateY(-3px);
-            background: linear-gradient(135deg, #f87171 0%, #dc2626 100%);
-        }
-
-        .letter-tile.used {
-            opacity: 0.3;
-            pointer-events: none;
-        }
-
-        .answer-slots {
-            display: flex;
-            justify-content: center;
-            gap: 6px;
-            margin-bottom: 20px;
-            min-height: 45px;
-            flex-wrap: wrap;
-        }
-
-        .answer-slot {
-            width: 40px;
-            height: 40px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 2px dashed rgba(255, 255, 255, 0.3);
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.1rem;
-            font-weight: 800;
-            color: #34d399;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .answer-slot:hover {
-            border-color: #f87171;
-            background: rgba(239, 68, 68, 0.1);
-        }
-
-        /* CONNECTING LINES */
-        .connect-container {
-            display: flex;
-            justify-content: space-between;
-            width: 100%;
-            max-width: 900px;
-            position: relative;
-            gap: 100px;
-            padding: 10px 20px;
-        }
-
-        .connect-column {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            flex: 1;
-            z-index: 2;
-        }
-
+        /* CONNECT LINES */
+        .connect-container { display: flex; justify-content: space-between; width: 100%; max-width: 850px; position: relative; gap: 60px; }
+        .connect-column { display: flex; flex-direction: column; gap: 10px; flex: 1; z-index: 2; }
         .connect-item {
-            background: rgba(15, 23, 42, 0.8);
-            border: 2px solid rgba(255, 255, 255, 0.2);
-            padding: 10px 15px;
-            border-radius: 10px;
-            cursor: pointer;
-            font-weight: 600;
-            text-align: center;
-            font-size: 0.9rem;
-            transition: all 0.2s ease;
-            position: relative;
+            background: rgba(15, 23, 42, 0.8); border: 2px solid rgba(255, 255, 255, 0.2); padding: 10px; border-radius: 10px; cursor: pointer; text-align: center; font-weight: 600;
         }
+        .connect-item.selected { border-color: #34d399; background: rgba(52, 211, 153, 0.2); }
+        .connect-item.connected { border-color: #10b981; background: rgba(16, 185, 129, 0.2); }
+        #connect-svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
 
-        .connect-item:hover {
-            border-color: #fbbf24;
-            background: rgba(251, 191, 36, 0.1);
-        }
-
-        .connect-item.selected {
-            border-color: #34d399;
-            background: rgba(52, 211, 153, 0.2);
-            box-shadow: 0 0 15px rgba(52, 211, 153, 0.4);
-        }
-
-        .connect-item.connected {
-            border-color: #10b981;
-            background: rgba(16, 185, 129, 0.2);
-            color: #d1fae5;
-            cursor: default;
-        }
-
-        #connect-svg {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        /* MYSTERY BOXES */
-        .mystery-grid {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 12px;
-            width: 100%;
-            max-width: 800px;
-        }
-
+        /* MYSTERY BOX */
+        .mystery-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; width: 100%; max-width: 800px; }
         .mystery-box {
-            background: linear-gradient(135deg, #ef4444 0%, #991b1b 100%);
-            border: 2px solid rgba(255, 255, 255, 0.3);
-            border-radius: 12px;
-            height: 85px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            box-shadow: 0 6px 15px rgba(239, 68, 68, 0.4);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
+            background: linear-gradient(135deg, #ef4444 0%, #991b1b 100%); border: 2px solid rgba(255, 255, 255, 0.3); border-radius: 12px; height: 80px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer;
         }
+        .mystery-box.opened { background: rgba(15, 23, 42, 0.6); opacity: 0.5; cursor: default; }
 
-        .mystery-box:hover:not(.opened) {
-            transform: translateY(-4px);
-            box-shadow: 0 10px 20px rgba(239, 68, 68, 0.6);
-            background: linear-gradient(135deg, #f87171 0%, #dc2626 100%);
-        }
-
-        .mystery-box.opened {
-            background: rgba(15, 23, 42, 0.6);
-            border-color: rgba(255, 255, 255, 0.1);
-            cursor: default;
-            opacity: 0.6;
-            box-shadow: none;
-        }
-
-        .mystery-box .box-num {
-            font-size: 1.3rem;
-            font-weight: 800;
-            color: white;
-        }
-
-        .mystery-box .box-label {
-            font-size: 0.7rem;
-            color: #fca5a5;
-            text-transform: uppercase;
-        }
-
-        .mystery-box.opened::after {
-            content: '✔';
-            position: absolute;
-            font-size: 1.8rem;
-            color: #10b981;
-        }
-
-        /* MODAL / POPUP */
+        /* MODALS & FEEDBACK */
         .modal-overlay {
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(15, 23, 42, 0.85);
-            backdrop-filter: blur(8px);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 1000;
-            padding: 15px;
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 15px;
         }
-
-        .modal-overlay.active {
-            display: flex;
-        }
-
+        .modal-overlay.active { display: flex; }
         .modal-card {
-            background: #1e293b;
-            border: 2px solid rgba(255, 255, 255, 0.15);
-            border-radius: 20px;
-            padding: 30px 25px;
-            width: 100%;
-            max-width: 480px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
-            text-align: center;
-            animation: modalPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            background: #1e293b; border: 2px solid rgba(255, 255, 255, 0.15); border-radius: 20px; padding: 25px; width: 100%; max-width: 550px; text-align: center;
         }
 
-        @keyframes modalPop {
-            0% { transform: scale(0.85); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-
-        .modal-card h2 {
-            font-size: 1.5rem;
-            margin-bottom: 10px;
-            color: #fbbf24;
-        }
-
-        .modal-card p {
-            color: #cbd5e1;
-            font-size: 0.95rem;
-            margin-bottom: 25px;
-            line-height: 1.5;
-        }
-
-        .team-select-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-        }
-
-        .team-btn {
-            background: rgba(255, 255, 255, 0.08);
-            border: 2px solid rgba(255, 255, 255, 0.15);
-            border-radius: 16px;
-            padding: 18px 20px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-            width: 160px;
-        }
-
-        .team-btn.team-a:hover {
-            background: rgba(37, 99, 235, 0.2);
-            border-color: var(--team-a);
-            transform: translateY(-4px);
-        }
-
-        .team-btn.team-b:hover {
-            background: rgba(220, 38, 38, 0.2);
-            border-color: var(--team-b);
-            transform: translateY(-4px);
-        }
-
-        .team-btn img {
-            width: 60px;
-            height: 60px;
-            object-fit: contain;
-        }
-
-        .team-btn span {
-            font-size: 1rem;
-            font-weight: 700;
-        }
-
-        .modal-instructions {
-            text-align: left;
-            background: rgba(15, 23, 42, 0.5);
-            padding: 15px;
-            border-radius: 12px;
-            margin-bottom: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            max-height: 250px;
-            overflow-y: auto;
-        }
-
-        .modal-instructions ol {
-            padding-left: 18px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            color: #cbd5e1;
-            font-size: 0.9rem;
-        }
-
-        /* FEEDBACK POPUP */
         .feedback-popup {
-            position: fixed;
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%) translateY(-100px);
-            background: rgba(15, 23, 42, 0.95);
-            border: 2px solid rgba(255, 255, 255, 0.2);
-            padding: 12px 28px;
-            border-radius: 50px;
-            font-size: 1.1rem;
-            font-weight: 700;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            z-index: 2000;
-            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-            display: flex;
-            align-items: center;
-            gap: 10px;
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px); background: rgba(15, 23, 42, 0.95); border: 2px solid rgba(255, 255, 255, 0.2); padding: 12px 28px; border-radius: 50px; font-weight: 700; z-index: 2000; transition: transform 0.4s ease; display: flex; align-items: center; gap: 10px;
         }
-
-        .feedback-popup.show {
-            transform: translateX(-50%) translateY(0);
-        }
-
+        .feedback-popup.show { transform: translateX(-50%) translateY(0); }
         .feedback-popup.correct { border-color: #10b981; color: #34d399; }
         .feedback-popup.incorrect { border-color: #ef4444; color: #f87171; }
 
-        /* WIN SCREEN */
-        #win-screen {
-            text-align: center;
-            justify-content: center;
-            padding: 30px 20px;
+        /* DASHBOARD TABLE */
+        .dashboard-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 0.85rem;
         }
 
-        .trophy-icon {
-            font-size: 4rem;
-            margin-bottom: 15px;
-            animation: bounce 2s infinite;
-        }
-
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-15px); }
-        }
-
-        .winner-title {
-            font-size: 2.2rem;
-            font-weight: 800;
-            color: #fbbf24;
-            margin-bottom: 10px;
-        }
-
-        .winner-subtitle {
-            font-size: 1.1rem;
-            color: #cbd5e1;
-            margin-bottom: 25px;
-        }
-
-        .stats-card {
-            background: rgba(255, 255, 255, 0.05);
+        .dashboard-table th, .dashboard-table td {
             border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            padding: 25px;
-            max-width: 550px;
-            margin: 0 auto 30px auto;
-            backdrop-filter: blur(10px);
+            padding: 8px 12px;
+            text-align: left;
         }
 
-        .stats-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            margin-bottom: 15px;
-        }
+        .dashboard-table th { background: rgba(255, 255, 255, 0.08); color: #fbbf24; }
 
-        .stat-box {
-            background: rgba(15, 23, 42, 0.6);
-            padding: 15px;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
+        /* CONFETTI */
+        #confetti-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1500; }
 
-        .stat-box.team-a { border-top: 4px solid var(--team-a); }
-        .stat-box.team-b { border-top: 4px solid var(--team-b); }
-
-        .stat-box h4 {
-            font-size: 1rem;
-            margin-bottom: 8px;
-        }
-
-        .stat-box p {
-            font-size: 1.3rem;
-            font-weight: 700;
-        }
-
-        .quote-box {
-            font-style: italic;
-            color: #34d399;
-            font-size: 1rem;
-            margin-top: 10px;
-        }
-
-        /* CONFETTI CANVAS */
-        #confetti-canvas {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            pointer-events: none;
-            z-index: 1500;
-        }
-
-        @media(max-width: 900px) {
-            .options-grid { grid-template-columns: 1fr; }
-            .drag-drop-container { grid-template-columns: 1fr; }
+        @media(max-width: 768px) {
+            .options-grid, .drag-drop-container { grid-template-columns: 1fr; }
             .mystery-grid { grid-template-columns: repeat(2, 1fr); }
-            .game-header { flex-direction: column; gap: 12px; }
-            .home-avatars { gap: 20px; }
-            .team-select-buttons { gap: 10px; }
-            .team-btn { width: 140px; padding: 14px; }
-            .connect-container { gap: 30px; }
+            .connect-container { gap: 20px; }
         }
     </style>
 </head>
@@ -1068,69 +613,108 @@
     <div class="modal-overlay" id="instructions-modal">
         <div class="modal-card">
             <h2>❓ PETUNJUK GAME</h2>
-            <div class="modal-instructions">
-                <ol>
-                    <li>Game khusus materi <strong>20 Sifat Mustahil bagi Allah Swt.</strong></li>
-                    <li>Selesaikan ke-5 misi dengan batas waktu (30 detik per soal, 90 detik khusus Drag & Drop).</li>
-                    <li>Tiap kelompok mendapat <strong>1 kali kesempatan</strong> bantuan untuk: Tanya Teman, Petunjuk Jawaban, dan Ganti Anggota.</li>
-                    <li>Klik huruf yang salah pada kotak jawaban di Misi 3 untuk mengembalikannya ke kolam huruf.</li>
-                    <li>Gunakan tombol kontrol di header (Home, Pause, Fullscreen) kapan saja.</li>
+            <div style="text-align:left; background:rgba(15,23,42,0.5); padding:15px; border-radius:12px; margin:15px 0; color:#cbd5e1; font-size:0.9rem;">
+                <ol style="padding-left:18px;">
+                    <li>Materi: <strong>20 Sifat Mustahil bagi Allah Swt.</strong></li>
+                    <li><strong>Mode Individu:</strong> Masukkan Nama & Kelas. Nilai Anda akan terekam secara otomatis di Dashboard Guru.</li>
+                    <li><strong>Mode Kelompok:</strong> Pilih tipe kompetisi (Tarik Tambang atau Turnamen 2-4 Kelompok).</li>
+                    <li>Selesaikan ke-5 Misi sebelum waktu habis. Nilai akhir dihitung berdasarkan ketepatan dan kecepatan.</li>
                 </ol>
             </div>
-            <button class="btn" id="close-instructions-btn" style="padding: 10px 24px; font-size: 1rem;">Mengerti</button>
+            <button class="btn" id="close-instructions-btn">Mengerti</button>
         </div>
     </div>
 
-    <!-- PAUSE MODAL -->
-    <div class="modal-overlay" id="pause-modal">
-        <div class="modal-card">
-            <h2>⏸️ PERMAINAN DIJEDA</h2>
-            <p>Game sedang dijeda. Pilih opsi di bawah untuk melanjutkan atau kembali ke menu utama.</p>
-            <div class="btn-group" style="justify-content: center; gap: 10px;">
-                <button class="btn" id="resume-btn" style="padding: 10px 20px; font-size: 1rem;">▶️ Lanjutkan</button>
-                <button class="btn btn-secondary" id="pause-home-btn" style="padding: 10px 20px; font-size: 1rem;">🏠 Menu Utama</button>
+    <!-- DASHBOARD GURU MODAL -->
+    <div class="modal-overlay" id="teacher-dashboard-modal">
+        <div class="modal-card" style="max-width: 900px;">
+            <h2>📊 DASHBOARD GURU & REKAP NILAI</h2>
+            <p style="font-size: 0.85rem; color: #94a3b8;">Hasil Permainan Siswa (Mode Individu & Kelompok)</p>
+
+            <div style="max-height: 350px; overflow-y: auto; margin: 15px 0;">
+                <table class="dashboard-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Nama / Kelompok</th>
+                            <th>Kelas / Tipe</th>
+                            <th>Skor</th>
+                            <th>Benar/Salah</th>
+                            <th>Status (KKTP)</th>
+                            <th>Waktu</th>
+                        </tr>
+                    </thead>
+                    <tbody id="teacher-table-body">
+                        <!-- Data siswa diinjeksi via JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn" id="export-data-btn">📥 Ekspor CSV</button>
+                <button class="btn btn-warning" id="clear-data-btn">🗑️ Hapus Data</button>
+                <button class="btn btn-secondary" id="close-dashboard-btn">Tutup</button>
             </div>
         </div>
     </div>
 
-    <!-- TURN SELECTOR MODAL -->
+    <!-- TURN SELECTOR MODAL (KELOMPOK) -->
     <div class="modal-overlay" id="turn-modal">
         <div class="modal-card">
             <h2>👥 SIAPA YANG MENJAWAB?</h2>
-            <p>Pilih kelompok yang akan menjawab tantangan ini:</p>
-            <div class="team-select-buttons">
-                <button class="team-btn team-a" id="select-team-a">
-                    <img src="https://raw.githubusercontent.com/meystore83-sudo/Akidah-Akhlak/9ebed1d16258403a359df6046ec28866aa736015/Murid%20LK.png" alt="Kelompok A">
-                    <span>KELOMPOK A</span>
-                </button>
-                <button class="team-btn team-b" id="select-team-b">
-                    <img src="https://raw.githubusercontent.com/meystore83-sudo/Akidah-Akhlak/6d02e8635c29903da6ef8f9042ef6e2c89ea078f/Murid%20PR.png" alt="Kelompok B">
-                    <span>KELOMPOK B</span>
-                </button>
-            </div>
+            <p style="margin-bottom:15px; font-size:0.9rem; color:#cbd5e1;">Pilih kelompok yang mengambil giliran tantangan ini:</p>
+            <div id="team-select-container" style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;"></div>
         </div>
     </div>
 
     <!-- 1. HOME SCREEN -->
     <div class="screen active" id="home-screen">
         <div class="arabic-subtitle">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-        <h1 class="game-title">TARIK TAMBANG 20 SIFAT MUSTAHIL ALLAH</h1>
-        <p class="game-subtitle">Materi Khusus: 20 Sifat Mustahil bagi Allah Swt.</p>
+        <h1 class="game-title">TARIK TAMBANG & QUIZ 20 SIFAT MUSTAHIL ALLAH</h1>
+        <p class="game-subtitle">Media Pembelajaran Interaktif Akidah Akhlak</p>
 
-        <div class="home-avatars">
-            <div class="home-avatar-card">
-                <img src="https://raw.githubusercontent.com/meystore83-sudo/Akidah-Akhlak/9ebed1d16258403a359df6046ec28866aa736015/Murid%20LK.png" alt="Kelompok A">
-                <h3>Kelompok A</h3>
+        <div class="mode-selection-container">
+            <!-- INDIVIDU CARD -->
+            <div class="mode-card">
+                <h3>👤 Mode Individu</h3>
+                <p>Bermain mandiri, kumpulkan skor tinggi dan catat namamu di Dashboard Guru.</p>
+                <div class="form-group">
+                    <label>Nama Lengkap Siswa:</label>
+                    <input type="text" id="student-name-input" class="form-control" placeholder="Contoh: Ahmad Rizky">
+                </div>
+                <div class="form-group">
+                    <label>Kelas:</label>
+                    <input type="text" id="student-class-input" class="form-control" placeholder="Contoh: VII.A / IX.D">
+                </div>
+                <button class="btn" id="start-solo-btn" style="width:100%; justify-content:center; margin-top:5px;">▶️ Main Individu</button>
             </div>
-            <div class="home-avatar-card team-b">
-                <img src="https://raw.githubusercontent.com/meystore83-sudo/Akidah-Akhlak/6d02e8635c29903da6ef8f9042ef6e2c89ea078f/Murid%20PR.png" alt="Kelompok B">
-                <h3>Kelompok B</h3>
+
+            <!-- KELOMPOK CARD -->
+            <div class="mode-card">
+                <h3>👥 Mode Kelompok</h3>
+                <p>Kompetisi antar tim secara interaktif di kelas.</p>
+                <div class="form-group">
+                    <label>Tipe Permainan:</label>
+                    <select id="group-type-select" class="form-control">
+                        <option value="tug_of_war">⚔️ Tarik Tambang (2 Kelompok)</option>
+                        <option value="tournament">🏆 Turnamen Biasa (2 - 4 Kelompok)</option>
+                    </select>
+                </div>
+                <div class="form-group" id="team-count-group" style="display:none;">
+                    <label>Jumlah Kelompok:</label>
+                    <select id="team-count-select" class="form-control">
+                        <option value="2">2 Kelompok</option>
+                        <option value="3">3 Kelompok</option>
+                        <option value="4">4 Kelompok</option>
+                    </select>
+                </div>
+                <button class="btn" id="start-group-btn" style="width:100%; justify-content:center; margin-top:5px; background:linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);">⚔️ Main Kelompok</button>
             </div>
         </div>
 
         <div class="btn-group">
-            <button class="btn" id="start-game-btn">▶️ MULAI GAME</button>
-            <button class="btn btn-secondary" id="instructions-btn">❓ PETUNJUK</button>
+            <button class="btn btn-warning" id="open-teacher-btn">👨‍🏫 Dashboard Guru</button>
+            <button class="btn btn-secondary" id="instructions-btn">❓ Petunjuk</button>
         </div>
     </div>
 
@@ -1140,56 +724,37 @@
         <header class="game-header">
             <div class="top-utility-bar">
                 <button class="util-btn" id="home-util-btn" title="Kembali ke Menu">🏠</button>
-                <button class="util-btn" id="pause-util-btn" title="Pause / Lanjutkan">⏸️</button>
                 <button class="util-btn" id="audio-util-btn" title="Musik ON/OFF">🔊</button>
-                <button class="util-btn" id="fullscreen-util-btn" title="Layar Penuh (Fullscreen)">⛶</button>
+                <button class="util-btn" id="fullscreen-util-btn" title="Layar Penuh">⛶</button>
             </div>
 
-            <div class="team-score-box team-a">
-                <img src="https://raw.githubusercontent.com/meystore83-sudo/Akidah-Akhlak/9ebed1d16258403a359df6046ec28866aa736015/Murid%20LK.png" alt="A">
-                <div class="team-info">
-                    <h4>KELOMPOK A</h4>
-                    <div class="score" id="score-a">0 POIN</div>
-                </div>
+            <div class="score-board-header" id="header-score-container">
+                <!-- Score item injected via JS -->
             </div>
 
-            <div class="mission-indicator">
-                <h2 id="mission-title-header">MISI 1 / 5</h2>
-                <p id="mission-desc-header">PANAH BALON TERBANG</p>
+            <div class="mission-indicator" style="text-align:center;">
+                <h2 id="mission-title-header" style="font-size:1.1rem; color:#fbbf24;">MISI 1 / 5</h2>
+                <p id="mission-desc-header" style="font-size:0.8rem; color:#94a3b8;">PANAH BALON TERBANG</p>
             </div>
 
-            <div class="team-score-box team-b">
-                <div class="team-info" style="text-align: right;">
-                    <h4>KELOMPOK B</h4>
-                    <div class="score" id="score-b">0 POIN</div>
-                </div>
-                <img src="https://raw.githubusercontent.com/meystore83-sudo/Akidah-Akhlak/6d02e8635c29903da6ef8f9042ef6e2c89ea078f/Murid%20PR.png" alt="B">
+            <div class="timer-box" id="timer-box">
+                ⏱️ <span id="timer-display">30</span> s
             </div>
         </header>
 
-        <!-- TIMER BAR -->
-        <div class="timer-box" id="timer-box">
-            ⏱️ Waktu: <span id="timer-display">30</span> detik
-        </div>
-
-        <!-- LIFELINE BAR -->
-        <div class="lifeline-bar" id="lifeline-bar" style="display:none;">
-            <div class="lifeline-group">
-                <span style="font-weight: 700; color: #fbbf24;">Bantuan A:</span>
-                <button class="lifeline-btn" id="life-a-1" onclick="useLifeline('A', 1)">💡 Tanya Teman</button>
-                <button class="lifeline-btn" id="life-a-2" onclick="useLifeline('A', 2)">🔍 Petunjuk</button>
-                <button class="lifeline-btn" id="life-a-3" onclick="useLifeline('A', 3)">🔄 Ganti</button>
-            </div>
-            <div class="lifeline-group">
-                <span style="font-weight: 700; color: #fbbf24;">Bantuan B:</span>
-                <button class="lifeline-btn" id="life-b-1" onclick="useLifeline('B', 1)">💡 Tanya Teman</button>
-                <button class="lifeline-btn" id="life-b-2" onclick="useLifeline('B', 2)">🔍 Petunjuk</button>
-                <button class="lifeline-btn" id="life-b-3" onclick="useLifeline('B', 3)">🔄 Ganti</button>
+        <!-- LIVE SCORE TICKER -->
+        <div class="live-score-bar">
+            <span class="live-tag">LIVE SCORE</span>
+            <div class="ticker-content" id="live-ticker-content">
+                <span>Ahmad (VII.A): 85 Poin</span>
+                <span>Kelompok A: 120 Poin</span>
+                <span>Siti Nurhaliza (IX.B): 95 Poin</span>
+                <span>Kelompok B: 110 Poin</span>
             </div>
         </div>
 
-        <!-- ARENA TARIK TAMBANG -->
-        <div class="tug-of-war-arena">
+        <!-- ARENA TARIK TAMBANG (Khusus Mode Tarik Tambang) -->
+        <div class="tug-of-war-arena" id="tug-war-arena-box" style="display:none;">
             <div class="tug-track">
                 <div class="win-line-left"></div>
                 <div class="win-line-right"></div>
@@ -1208,152 +773,69 @@
 
         <!-- MAIN GAME CONTAINER -->
         <div class="game-main-container" id="game-container">
-            <!-- Dynamic content injected via JS -->
+            <!-- Injected via JS -->
         </div>
     </div>
 
     <!-- 3. WIN SCREEN -->
-    <div class="screen" id="win-screen">
-        <div class="trophy-icon">🏆</div>
-        <h1 class="winner-title" id="winner-title">SELAMAT! KELOMPOK A MENANG!</h1>
-        <p class="winner-subtitle">"Luar Biasa! Terus kuasai ilmu tentang 20 Sifat Mustahil bagi Allah Swt."</p>
+    <div class="screen" id="win-screen" style="text-align:center; justify-content:center;">
+        <div style="font-size:4rem; margin-bottom:10px;">🏆</div>
+        <h1 class="winner-title" id="winner-title" style="font-size:2rem; color:#fbbf24; margin-bottom:10px;">SELESAI!</h1>
+        <p class="winner-subtitle" id="winner-subtitle" style="color:#cbd5e1; margin-bottom:20px;"></p>
 
-        <div class="stats-card">
-            <div class="stats-grid">
-                <div class="stat-box team-a">
-                    <h4>Kelompok A</h4>
-                    <p id="final-score-a">0 Poin</p>
-                    <small id="stats-correct-a">Benar: 0 | Salah: 0</small>
-                </div>
-                <div class="stat-box team-b">
-                    <h4>Kelompok B</h4>
-                    <p id="final-score-b">0 Poin</p>
-                    <small id="stats-correct-b">Benar: 0 | Salah: 0</small>
-                </div>
-            </div>
-            <div class="quote-box" id="winner-quote">"Mengenal 20 sifat mustahil Allah memperkuat keimanan tauhid kita."</div>
+        <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:20px; padding:20px; max-width:500px; margin:0 auto 25px auto;">
+            <div id="final-stats-container"></div>
         </div>
 
         <div class="btn-group">
-            <button class="btn" id="restart-btn">🔄 MAIN LAGI</button>
-            <button class="btn btn-secondary" id="home-win-btn">🏠 KEMBALI KE MENU</button>
+            <button class="btn" id="restart-btn">🔄 Main Lagi</button>
+            <button class="btn btn-secondary" id="home-win-btn">🏠 Menu Utama</button>
         </div>
     </div>
 
     <script>
-        /* AUDIO SETUP */
-        const bgm = new Audio('https://raw.githubusercontent.com/meystore83-sudo/Akidah-Akhlak/6d02e8635c29903da6ef8f9042ef6e2c89ea078f/turbo_joyride.mp3');
-        bgm.loop = true;
-        bgm.volume = 0.3;
-        let isMusicPlaying = false;
-
-        const audioUtilBtn = document.getElementById('audio-util-btn');
-        audioUtilBtn.addEventListener('click', toggleAudio);
-
-        function toggleAudio() {
-            if (isMusicPlaying) {
-                bgm.pause();
-                audioUtilBtn.textContent = '🔇';
-                isMusicPlaying = false;
-            } else {
-                bgm.play().then(() => {
-                    audioUtilBtn.textContent = '🔊';
-                    isMusicPlaying = true;
-                }).catch(e => console.log("Audio play blocked", e));
-            }
-        }
-
+        /* AUDIO SYNTHESIZER (NATIVE WEB AUDIO API) */
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        let audioEnabled = true;
 
         function playSound(type) {
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
+            if (!audioEnabled) return;
+            if (audioCtx.state === 'suspended') audioCtx.resume();
             const osc = audioCtx.createOscillator();
-            const gainNode = audioCtx.createGain();
-            osc.connect(gainNode);
-            gainNode.connect(audioCtx.destination);
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
             const now = audioCtx.currentTime;
 
             if (type === 'correct') {
                 osc.type = 'triangle';
-                osc.frequency.setValueAtTime(440, now);
-                osc.frequency.setValueAtTime(554.37, now + 0.1);
-                osc.frequency.setValueAtTime(659.25, now + 0.2);
-                osc.frequency.setValueAtTime(880, now + 0.3);
-                gainNode.gain.setValueAtTime(0.2, now);
-                gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
-                osc.start(now);
-                osc.stop(now + 0.6);
+                osc.frequency.setValueAtTime(523.25, now);
+                osc.frequency.setValueAtTime(659.25, now + 0.1);
+                osc.frequency.setValueAtTime(783.99, now + 0.2);
+                gain.gain.setValueAtTime(0.2, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+                osc.start(now); osc.stop(now + 0.5);
             } else if (type === 'incorrect') {
                 osc.type = 'sawtooth';
                 osc.frequency.setValueAtTime(220, now);
-                osc.frequency.setValueAtTime(150, now + 0.2);
-                gainNode.gain.setValueAtTime(0.3, now);
-                gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
-                osc.start(now);
-                osc.stop(now + 0.4);
+                osc.frequency.setValueAtTime(164.81, now + 0.15);
+                gain.gain.setValueAtTime(0.3, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+                osc.start(now); osc.stop(now + 0.4);
             } else if (type === 'win') {
-                const notes = [523.25, 659.25, 783.99, 1046.5];
-                notes.forEach((freq, idx) => {
+                [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
                     const o = audioCtx.createOscillator();
                     const g = audioCtx.createGain();
-                    o.connect(g);
-                    g.connect(audioCtx.destination);
-                    o.frequency.setValueAtTime(freq, now + (idx * 0.15));
-                    g.gain.setValueAtTime(0.2, now + (idx * 0.15));
-                    g.gain.exponentialRampToValueAtTime(0.001, now + (idx * 0.15) + 0.5);
-                    o.start(now + (idx * 0.15));
-                    o.stop(now + (idx * 0.15) + 0.5);
+                    o.connect(g); g.connect(audioCtx.destination);
+                    o.frequency.setValueAtTime(freq, now + i * 0.12);
+                    g.gain.setValueAtTime(0.2, now + i * 0.12);
+                    g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.12 + 0.4);
+                    o.start(now + i * 0.12); o.stop(now + i * 0.12 + 0.4);
                 });
             }
         }
 
-        /* GAME STATE & TIMER */
-        let gameState = {
-            scoreA: 0,
-            scoreB: 0,
-            correctA: 0,
-            correctB: 0,
-            incorrectA: 0,
-            incorrectB: 0,
-            ropePosition: 50,
-            currentMission: 1,
-            selectedTeam: null,
-            mission1Count: 0,
-            mission2Round: 1,
-            mission3Count: 0,
-            mission4Opened: [],
-            mission5Round: 1,
-            lifelines: {
-                A: { 1: false, 2: false, 3: false },
-                B: { 1: false, 2: false, 3: false }
-            }
-        };
-
-        let currentTimer = null;
-        let timeLeft = 30;
-
-        function startTimer(seconds, onTimeUp) {
-            clearInterval(currentTimer);
-            timeLeft = seconds;
-            const timerDisplay = document.getElementById('timer-display');
-            if (timerDisplay) timerDisplay.textContent = timeLeft;
-
-            currentTimer = setInterval(() => {
-                timeLeft--;
-                if (timerDisplay) timerDisplay.textContent = timeLeft;
-                if (timeLeft <= 0) {
-                    clearInterval(currentTimer);
-                    if (onTimeUp) onTimeUp();
-                }
-            }, 1000);
-        }
-
-        function stopTimer() {
-            clearInterval(currentTimer);
-        }
-
+        /* DATA BANK SOAL 20 SIFAT MUSTAHIL */
         const bankSoalMustahil20 = [
             { q: "Sifat mustahil bagi Allah Swt. 'Adam' memiliki arti...", options: ["A. Tiada", "B. Baru", "C. Musnah", "D. Lemah"], correct: 0 },
             { q: "Sifat mustahil 'Huduts' bagi Allah Swt. artinya adalah...", options: ["A. Tiada", "B. Ada yang mendahului / Baru", "C. Musnah", "D. Berbilang"], correct: 1 },
@@ -1370,114 +852,129 @@
             { q: "Sifat mustahil 'Bakamun' bagi Allah Swt. berarti...", options: ["A. Tuli", "B. Buta", "C. Bisu", "D. Lemah"], correct: 2 },
             { q: "Sifat mustahil 'Ajizan' bagi Allah Swt. bermakna...", options: ["A. Zat yang lemah", "B. Zat yang bodoh", "C. Zat yang mati", "D. Zat yang tuli"], correct: 0 },
             { q: "Sifat mustahil 'Karihan' bagi Allah Swt. bermakna...", options: ["A. Zat yang terpaksa", "B. Zat yang buta", "C. Zat yang bisu", "D. Zat yang lemah"], correct: 0 },
-            { q: "Sifat mustahil 'Jahilan' bagi Allah Swt. berarti...", options: ["A. Zat yang sangat bodoh", "B. Zat yang mati", "C. Zat yang tuli", "D. Zat yang buta"], correct: 0 },
-            { q: "Sifat mustahil 'Mayyitan' bagi Allah Swt. berarti...", options: ["A. Zat yang mati", "B. Zat yang bisu", "C. Zat yang lemah", "D. Zat yang terpaksa"], correct: 0 },
-            { q: "Sifat mustahil 'Ashamma' bagi Allah Swt. berarti...", options: ["A. Zat yang tuli", "B. Zat yang buta", "C. Zat yang bodoh", "D. Zat yang mati"], correct: 0 },
-            { q: "Sifat mustahil 'A’ma' bagi Allah Swt. berarti...", options: ["A. Zat yang buta", "B. Zat yang tuli", "C. Zat yang bisu", "D. Zat yang lemah"], correct: 0 },
-            { q: "Sifat mustahil 'Abkama' bagi Allah Swt. berarti...", options: ["A. Zat yang bisu", "B. Zat yang mati", "C. Zat yang bodoh", "D. Zat yang tuli"], correct: 0 }
+            { q: "Sifat mustahil 'Jahilan' bagi Allah Swt. berarti...", options: ["A. Zat yang sangat bodoh", "B. Zat yang mati", "C. Zat yang tuli", "D. Zat yang buta"], correct: 0 }
         ];
 
+        /* GAME STATE */
+        let gameState = {
+            mode: 'solo', // 'solo' or 'group'
+            groupType: 'tug_of_war', // 'tug_of_war' or 'tournament'
+            studentName: '',
+            studentClass: '',
+            teams: [], // [{ name, score, correct, incorrect }]
+            activeTeamIndex: 0,
+            ropePosition: 50,
+            currentMission: 1,
+            mission1Count: 0,
+            mission2Round: 1,
+            mission3Count: 0,
+            mission4Opened: [],
+            mission5Round: 1
+        };
+
+        let currentTimer = null;
+        let timeLeft = 30;
         let shuffledQuestions = [];
 
+        /* DOM ELEMENTS */
         const homeScreen = document.getElementById('home-screen');
         const gameScreen = document.getElementById('game-screen');
         const winScreen = document.getElementById('win-screen');
-        const startGameBtn = document.getElementById('start-game-btn');
-        const instructionsBtn = document.getElementById('instructions-btn');
         const instructionsModal = document.getElementById('instructions-modal');
-        const closeInstructionsBtn = document.getElementById('close-instructions-btn');
-        const pauseModal = document.getElementById('pause-modal');
-        const resumeBtn = document.getElementById('resume-btn');
-        const pauseHomeBtn = document.getElementById('pause-home-btn');
+        const teacherModal = document.getElementById('teacher-dashboard-modal');
         const turnModal = document.getElementById('turn-modal');
-        const selectTeamA = document.getElementById('select-team-a');
-        const selectTeamB = document.getElementById('select-team-b');
         const gameContainer = document.getElementById('game-container');
-        const scoreAEl = document.getElementById('score-a');
-        const scoreBEl = document.getElementById('score-b');
-        const missionTitleHeader = document.getElementById('mission-title-header');
-        const missionDescHeader = document.getElementById('mission-desc-header');
+        const headerScoreContainer = document.getElementById('header-score-container');
+        const tugWarBox = document.getElementById('tug-war-arena-box');
         const ropeKnot = document.getElementById('rope-knot');
         const avatarA = document.getElementById('avatar-a');
         const avatarB = document.getElementById('avatar-b');
         const tugStatusText = document.getElementById('tug-status-text');
-        const feedbackPopup = document.getElementById('feedback-popup');
-        const feedbackIcon = document.getElementById('feedback-icon');
-        const feedbackText = document.getElementById('feedback-text');
-        const restartBtn = document.getElementById('restart-btn');
-        const homeWinBtn = document.getElementById('home-win-btn');
-        const lifelineBar = document.getElementById('lifeline-bar');
 
-        // UTILITY CONTROLS HANDLERS
+        /* EVENT LISTENERS - HOME */
+        document.getElementById('group-type-select').addEventListener('change', (e) => {
+            document.getElementById('team-count-group').style.display = (e.target.value === 'tournament') ? 'block' : 'none';
+        });
+
+        document.getElementById('instructions-btn').addEventListener('click', () => instructionsModal.classList.add('active'));
+        document.getElementById('close-instructions-btn').addEventListener('click', () => instructionsModal.classList.remove('active'));
+
+        document.getElementById('open-teacher-btn').addEventListener('click', () => {
+            const pwd = prompt("Masukkan Kata Sandi Guru:", "");
+            if (pwd === "guru123" || pwd === "admin") {
+                renderTeacherDashboard();
+                teacherModal.classList.add('active');
+            } else if (pwd !== null) {
+                alert("Kata sandi salah! Akses ditolak.");
+            }
+        });
+
+        document.getElementById('close-dashboard-btn').addEventListener('click', () => teacherModal.classList.remove('active'));
+
+        document.getElementById('start-solo-btn').addEventListener('click', () => {
+            const name = document.getElementById('student-name-input').value.trim();
+            const cls = document.getElementById('student-class-input').value.trim();
+            if (!name || !cls) {
+                alert("Harap isi Nama Lengkap dan Kelas terlebih dahulu!");
+                return;
+            }
+            gameState.mode = 'solo';
+            gameState.studentName = name;
+            gameState.studentClass = cls;
+            gameState.teams = [{ name: name, score: 0, correct: 0, incorrect: 0 }];
+            initGame();
+        });
+
+        document.getElementById('start-group-btn').addEventListener('click', () => {
+            gameState.mode = 'group';
+            gameState.groupType = document.getElementById('group-type-select').value;
+            const count = (gameState.groupType === 'tug_of_war') ? 2 : parseInt(document.getElementById('team-count-select').value);
+            
+            gameState.teams = [];
+            const colors = ['#2563eb', '#dc2626', '#10b981', '#8b5cf6'];
+            for (let i = 0; i < count; i++) {
+                gameState.teams.push({
+                    name: `Kelompok ${String.fromCharCode(65 + i)}`,
+                    score: 0,
+                    correct: 0,
+                    incorrect: 0,
+                    color: colors[i]
+                });
+            }
+            initGame();
+        });
+
         document.getElementById('home-util-btn').addEventListener('click', () => {
-            if(confirm("Kembali ke menu utama? Progres saat ini akan direset.")) {
+            if (confirm("Kembali ke menu utama? Progres akan direset.")) {
                 stopTimer();
                 switchScreen(homeScreen);
             }
         });
 
-        document.getElementById('pause-util-btn').addEventListener('click', () => {
-            stopTimer();
-            pauseModal.classList.add('active');
-        });
-
-        resumeBtn.addEventListener('click', () => {
-            pauseModal.classList.remove('active');
-            // Resume timer with current timeLeft
-            startTimer(timeLeft, currentTimerAction);
-        });
-
-        pauseHomeBtn.addEventListener('click', () => {
-            stopTimer();
-            pauseModal.classList.remove('active');
-            switchScreen(homeScreen);
+        document.getElementById('audio-util-btn').addEventListener('click', () => {
+            audioEnabled = !audioEnabled;
+            document.getElementById('audio-util-btn').textContent = audioEnabled ? '🔊' : '🔇';
         });
 
         document.getElementById('fullscreen-util-btn').addEventListener('click', () => {
             if (!document.fullscreenElement) {
-                document.documentElement.requestFullscreen().catch(err => {
-                    alert(`Error attempting to enable fullscreen: ${err.message}`);
-                });
+                document.documentElement.requestFullscreen().catch(err => alert(err.message));
             } else {
-                if (document.exitFullscreen) {
-                    document.exitFullscreen();
-                }
+                if (document.exitFullscreen) document.exitFullscreen();
             }
         });
+
+        document.getElementById('home-win-btn').addEventListener('click', () => switchScreen(homeScreen));
+        document.getElementById('restart-btn').addEventListener('click', () => initGame());
 
         function switchScreen(screen) {
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
             screen.classList.add('active');
         }
 
-        startGameBtn.addEventListener('click', () => {
-            if (!isMusicPlaying) {
-                bgm.play().then(() => {
-                    isMusicPlaying = true;
-                    audioUtilBtn.textContent = '🔊';
-                }).catch(e => console.log(e));
-            }
-            initGame();
-            switchScreen(gameScreen);
-        });
-
-        instructionsBtn.addEventListener('click', () => instructionsModal.classList.add('active'));
-        closeInstructionsBtn.addEventListener('click', () => instructionsModal.classList.remove('active'));
-
-        homeWinBtn.addEventListener('click', () => switchScreen(homeScreen));
-        restartBtn.addEventListener('click', () => {
-            initGame();
-            switchScreen(gameScreen);
-        });
-
+        /* INITIALIZE GAME */
         function initGame() {
             stopTimer();
-            gameState.scoreA = 0;
-            gameState.scoreB = 0;
-            gameState.correctA = 0;
-            gameState.correctB = 0;
-            gameState.incorrectA = 0;
-            gameState.incorrectB = 0;
             gameState.ropePosition = 50;
             gameState.currentMission = 1;
             gameState.mission1Count = 0;
@@ -1485,138 +982,125 @@
             gameState.mission3Count = 0;
             gameState.mission4Opened = [];
             gameState.mission5Round = 1;
-            gameState.lifelines = {
-                A: { 1: false, 2: false, 3: false },
-                B: { 1: false, 2: false, 3: false }
-            };
+            gameState.activeTeamIndex = 0;
 
             shuffledQuestions = [...bankSoalMustahil20].sort(() => Math.random() - 0.5);
-            updateLifelineUI();
-            lifelineBar.style.display = 'flex';
+
+            // Configure Header Scoreboard
+            headerScoreContainer.innerHTML = '';
+            gameState.teams.forEach(t => {
+                const box = document.createElement('div');
+                box.className = 'team-score-box';
+                box.innerHTML = `<span style="font-weight:600;">${t.name}:</span> <span class="score" id="score-${t.name}">${t.score} Poin</span>`;
+                headerScoreContainer.appendChild(box);
+            });
+
+            // Configure Arena Tug of War
+            if (gameState.mode === 'group' && gameState.groupType === 'tug_of_war') {
+                tugWarBox.style.display = 'block';
+            } else {
+                tugWarBox.style.display = 'none';
+            }
+
             updateUI();
+            switchScreen(gameScreen);
             loadMission();
         }
 
         function updateUI() {
-            scoreAEl.textContent = `${gameState.scoreA} POIN`;
-            scoreBEl.textContent = `${gameState.scoreB} POIN`;
-
-            ropeKnot.style.left = `${gameState.ropePosition}%`;
-            avatarA.style.left = `calc(${gameState.ropePosition}% - 45px)`;
-            avatarB.style.right = `calc(${100 - gameState.ropePosition}% - 45px)`;
-
-            let status = "POSISI TENGAH (50 : 50)";
-            if (gameState.ropePosition < 50) {
-                status = `KEUNGGULAN KELOMPOK A (${Math.round(50 - gameState.ropePosition)}%)`;
-            } else if (gameState.ropePosition > 50) {
-                status = `KEUNGGULAN KELOMPOK B (${Math.round(gameState.ropePosition - 50)}%)`;
-            }
-            tugStatusText.textContent = status;
-        }
-
-        function updateLifelineUI() {
-            ['A', 'B'].forEach(team => {
-                for (let i = 1; i <= 3; i++) {
-                    const btn = document.getElementById(`life-${team.toLowerCase()}-${i}`);
-                    if (gameState.lifelines[team][i]) {
-                        btn.disabled = true;
-                        btn.style.opacity = '0.4';
-                    } else {
-                        btn.disabled = false;
-                        btn.style.opacity = '1';
-                    }
-                }
+            gameState.teams.forEach(t => {
+                const el = document.getElementById(`score-${t.name}`);
+                if (el) el.textContent = `${t.score} Poin`;
             });
-        }
 
-        function useLifeline(team, type) {
-            if (gameState.lifelines[team][type]) return;
-            gameState.lifelines[team][type] = true;
-            updateLifelineUI();
+            if (gameState.mode === 'group' && gameState.groupType === 'tug_of_war') {
+                ropeKnot.style.left = `${gameState.ropePosition}%`;
+                avatarA.style.left = `calc(${gameState.ropePosition}% - 40px)`;
+                avatarB.style.right = `calc(${100 - gameState.ropePosition}% - 40px)`;
 
-            if (type === 1) {
-                showFeedback(true, `Kelompok ${team} menggunakan bantuan: Tanya Teman!`);
-            } else if (type === 2) {
-                showFeedback(true, `Kelompok ${team} menggunakan bantuan: Petunjuk Jawaban!`);
-            } else if (type === 3) {
-                showFeedback(true, `Kelompok ${team} menggunakan bantuan: Ganti Anggota!`);
+                let status = "POSISI TENGAH (50 : 50)";
+                if (gameState.ropePosition < 50) status = `KEUNGGULAN KELOMPOK A (${Math.round(50 - gameState.ropePosition)}%)`;
+                else if (gameState.ropePosition > 50) status = `KEUNGGULAN KELOMPOK B (${Math.round(gameState.ropePosition - 50)}%)`;
+                tugStatusText.textContent = status;
             }
         }
 
-        function showFeedback(isCorrect, message) {
-            feedbackPopup.className = `feedback-popup show ${isCorrect ? 'correct' : 'incorrect'}`;
-            feedbackIcon.textContent = isCorrect ? '✅' : '❌';
-            feedbackText.textContent = message;
-            setTimeout(() => {
-                feedbackPopup.classList.remove('show');
-            }, 2500);
+        function showFeedback(isCorrect, msg) {
+            const popup = document.getElementById('feedback-popup');
+            popup.className = `feedback-popup show ${isCorrect ? 'correct' : 'incorrect'}`;
+            document.getElementById('feedback-icon').textContent = isCorrect ? '✅' : '❌';
+            document.getElementById('feedback-text').textContent = msg;
+            setTimeout(() => popup.classList.remove('show'), 2200);
         }
 
-        function loadMission() {
-            switch(gameState.currentMission) {
-                case 1:
-                    missionTitleHeader.textContent = "MISI 1 / 5";
-                    missionDescHeader.textContent = "PANAH BALON TERBANG";
-                    loadMission1();
-                    break;
-                case 2:
-                    missionTitleHeader.textContent = "MISI 2 / 5";
-                    missionDescHeader.textContent = `PASANGKAN TEPAT (Ronde ${gameState.mission2Round}/4)`;
-                    loadMission2();
-                    break;
-                case 3:
-                    missionTitleHeader.textContent = "MISI 3 / 5";
-                    missionDescHeader.textContent = `MENYUSUN KATA (${gameState.mission3Count + 1}/6)`;
-                    loadMission3();
-                    break;
-                case 4:
-                    missionTitleHeader.textContent = "MISI 4 / 5";
-                    missionDescHeader.textContent = "KOTAK MISTERI MUSTAHIL";
-                    loadMission4();
-                    break;
-                case 5:
-                    missionTitleHeader.textContent = "MISI 5 / 5";
-                    missionDescHeader.textContent = `HUBUNGKAN KATA (Putaran ${gameState.mission5Round}/4)`;
-                    loadMission5();
-                    break;
-            }
+        function startTimer(sec, onTimeUp) {
+            clearInterval(currentTimer);
+            timeLeft = sec;
+            document.getElementById('timer-display').textContent = timeLeft;
+            currentTimer = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timer-display').textContent = timeLeft;
+                if (timeLeft <= 0) {
+                    clearInterval(currentTimer);
+                    if (onTimeUp) onTimeUp();
+                }
+            }, 1000);
         }
 
-        let pendingCallback = null;
-        let currentTimerAction = null;
+        function stopTimer() { clearInterval(currentTimer); }
 
         function promptTeamTurn(callback) {
-            stopTimer();
-            pendingCallback = callback;
+            if (gameState.mode === 'solo' || gameState.teams.length === 1) {
+                gameState.activeTeamIndex = 0;
+                callback();
+                return;
+            }
+
+            const container = document.getElementById('team-select-container');
+            container.innerHTML = '';
+            gameState.teams.forEach((t, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'btn';
+                btn.style.background = t.color || '#3b82f6';
+                btn.textContent = t.name;
+                btn.onclick = () => {
+                    gameState.activeTeamIndex = idx;
+                    turnModal.classList.remove('active');
+                    callback();
+                };
+                container.appendChild(btn);
+            });
             turnModal.classList.add('active');
         }
 
-        selectTeamA.addEventListener('click', () => {
-            gameState.selectedTeam = 'A';
-            turnModal.classList.remove('active');
-            if (pendingCallback) pendingCallback();
-        });
+        /* MISSION ROUTING */
+        function loadMission() {
+            const mTitle = document.getElementById('mission-title-header');
+            const mDesc = document.getElementById('mission-desc-header');
 
-        selectTeamB.addEventListener('click', () => {
-            gameState.selectedTeam = 'B';
-            turnModal.classList.remove('active');
-            if (pendingCallback) pendingCallback();
-        });
+            switch(gameState.currentMission) {
+                case 1: mTitle.textContent = "MISI 1 / 5"; mDesc.textContent = "PANAH BALON TERBANG"; loadMission1(); break;
+                case 2: mTitle.textContent = "MISI 2 / 5"; mDesc.textContent = `PASANGKAN TEPAT (Ronde ${gameState.mission2Round}/4)`; loadMission2(); break;
+                case 3: mTitle.textContent = "MISI 3 / 5"; mDesc.textContent = `MENYUSUN KATA (${gameState.mission3Count + 1}/6)`; loadMission3(); break;
+                case 4: mTitle.textContent = "MISI 4 / 5"; mDesc.textContent = "KOTAK MISTERI MUSTAHIL"; loadMission4(); break;
+                case 5: mTitle.textContent = "MISI 5 / 5"; mDesc.textContent = `HUBUNGKAN KATA (${gameState.mission5Round}/4)`; loadMission5(); break;
+            }
+        }
 
-        /* MISSION 1: FLYING BALLOONS */
+        /* MISI 1: PANAH BALON */
         function loadMission1() {
             stopTimer();
             gameContainer.innerHTML = `
                 <div class="mission-title">
-                    <h3>🎈 MISI 1: PANAH BALON TERBANG (Soal ${gameState.mission1Count + 1} / 6)</h3>
-                    <p>Pilih kelompok, lalu klik salah satu balon untuk membuka soal Sifat Mustahil Allah!</p>
+                    <h3>🎈 MISI 1: PANAH BALON TERBANG (${gameState.mission1Count + 1} / 6)</h3>
+                    <p>Klik salah satu balon terbang untuk membuka pertanyaan!</p>
                 </div>
-                <div class="flying-balloon-arena" id="flying-arena">
-                    <div class="flying-balloon" style="left: 15%; top: 20px;">🎈</div>
-                    <div class="flying-balloon" style="left: 32%; top: 100px;">🎈</div>
-                    <div class="flying-balloon" style="left: 50%; top: 40px;">🎈</div>
-                    <div class="flying-balloon" style="left: 68%; top: 120px;">🎈</div>
-                    <div class="flying-balloon" style="left: 82%; top: 60px;">🎈</div>
+                <div class="flying-balloon-arena">
+                    <div class="flying-balloon" style="left: 15%; top: 20px; background:#f87171;">🎈</div>
+                    <div class="flying-balloon" style="left: 32%; top: 90px; background:#fbbf24;">🎈</div>
+                    <div class="flying-balloon" style="left: 50%; top: 30px; background:#60a5fa;">🎈</div>
+                    <div class="flying-balloon" style="left: 68%; top: 110px; background:#34d399;">🎈</div>
+                    <div class="flying-balloon" style="left: 82%; top: 50px; background:#a78bfa;">🎈</div>
                 </div>
             `;
 
@@ -1626,12 +1110,8 @@
                         b.remove();
                         loadQuestionModal(shuffledQuestions[gameState.mission1Count % shuffledQuestions.length], () => {
                             gameState.mission1Count++;
-                            if (gameState.mission1Count >= 6) {
-                                gameState.currentMission = 2;
-                                loadMission();
-                            } else {
-                                loadMission1();
-                            }
+                            if (gameState.mission1Count >= 6) { gameState.currentMission = 2; loadMission(); }
+                            else { loadMission1(); }
                         });
                     });
                 });
@@ -1639,17 +1119,18 @@
         }
 
         function loadQuestionModal(qObj, onComplete) {
+            const activeTeam = gameState.teams[gameState.activeTeamIndex];
             gameContainer.innerHTML = `
                 <div class="question-box">
                     <div class="question-header">
-                        <span class="question-team-tag team-${gameState.selectedTeam.toLowerCase()}">GILIRAN: KELOMPOK ${gameState.selectedTeam}</span>
+                        <span style="font-weight:700; color:#fbbf24;">GILIRAN: ${activeTeam.name}</span>
                         <span>Poin: +10</span>
                     </div>
                     <div class="question-text">${qObj.q}</div>
                     <div class="options-grid">
-                        ${qObj.options.map((opt, idx) => `
-                            <button class="option-btn" data-index="${idx}">
-                                <span class="option-letter">${String.fromCharCode(65 + idx)}</span>
+                        ${qObj.options.map((opt, i) => `
+                            <button class="option-btn" data-idx="${i}">
+                                <span style="width:26px; height:26px; background:rgba(255,255,255,0.1); border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-weight:700;">${String.fromCharCode(65+i)}</span>
                                 <span>${opt.substring(3)}</span>
                             </button>
                         `).join('')}
@@ -1659,18 +1140,17 @@
 
             let answered = false;
 
-            currentTimerAction = () => {
+            const onTimeUp = () => {
                 if (answered) return;
                 answered = true;
                 playSound('incorrect');
-                showFeedback(false, `Waktu Habis! Kelompok ${gameState.selectedTeam} Gagal.`);
-                if (gameState.selectedTeam === 'A') gameState.incorrectA++;
-                else gameState.incorrectB++;
+                showFeedback(false, `Waktu Habis! ${activeTeam.name} Gagal.`);
+                activeTeam.incorrect++;
                 updateUI();
-                setTimeout(onComplete, 2000);
+                setTimeout(onComplete, 1800);
             };
 
-            startTimer(30, currentTimerAction);
+            startTimer(30, onTimeUp);
 
             document.querySelectorAll('.option-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
@@ -1678,222 +1158,175 @@
                     answered = true;
                     stopTimer();
 
-                    const selectedIdx = parseInt(btn.getAttribute('data-index'));
-                    const isCorrect = (selectedIdx === qObj.correct);
+                    const selected = parseInt(btn.dataset.idx);
+                    const isCorrect = (selected === qObj.correct);
 
-                    document.querySelectorAll('.option-btn').forEach((b, idx) => {
-                        if (idx === qObj.correct) b.classList.add('correct');
-                        else if (idx === selectedIdx) b.classList.add('incorrect');
+                    document.querySelectorAll('.option-btn').forEach((b, i) => {
+                        if (i === qObj.correct) b.classList.add('correct');
+                        else if (i === selected) b.classList.add('incorrect');
                         b.style.pointerEvents = 'none';
                     });
 
                     if (isCorrect) {
                         playSound('correct');
-                        showFeedback(true, `Kelompok ${gameState.selectedTeam} Benar! +10 Poin`);
+                        showFeedback(true, `Jawaban Benar! +10 Poin`);
                         triggerConfetti();
-                        if (gameState.selectedTeam === 'A') {
-                            gameState.scoreA += 10;
-                            gameState.correctA++;
-                            gameState.ropePosition = Math.max(5, gameState.ropePosition - 8);
-                        } else {
-                            gameState.scoreB += 10;
-                            gameState.correctB++;
-                            gameState.ropePosition = Math.min(95, gameState.ropePosition + 8);
+                        activeTeam.score += 10;
+                        activeTeam.correct++;
+                        if (gameState.mode === 'group' && gameState.groupType === 'tug_of_war') {
+                            if (gameState.activeTeamIndex === 0) gameState.ropePosition = Math.max(5, gameState.ropePosition - 8);
+                            else gameState.ropePosition = Math.min(95, gameState.ropePosition + 8);
                         }
                     } else {
                         playSound('incorrect');
                         showFeedback(false, `Jawaban Kurang Tepat!`);
-                        if (gameState.selectedTeam === 'A') gameState.incorrectA++;
-                        else gameState.incorrectB++;
+                        activeTeam.incorrect++;
                     }
 
                     updateUI();
-                    setTimeout(onComplete, 2000);
+                    setTimeout(onComplete, 1800);
                 });
             });
         }
 
-        /* MISSION 2: DRAG AND DROP (Timer 90 detik) */
+        /* MISI 2: DRAG AND DROP */
         function loadMission2() {
             promptTeamTurn(() => {
+                const activeTeam = gameState.teams[gameState.activeTeamIndex];
                 gameContainer.innerHTML = `
                     <div class="mission-title">
-                        <h3>🧩 MISI 2: PASANGKAN SIFAT MUSTAHIL (Kelompok ${gameState.selectedTeam})</h3>
-                        <p>Seret Sifat Mustahil Allah di kiri ke Arti yang sesuai di kanan!</p>
+                        <h3>🧩 MISI 2: PASANGKAN SIFAT MUSTAHIL (${activeTeam.name})</h3>
+                        <p>Seret nama Sifat Mustahil di kiri ke Makna yang tepat di kanan!</p>
                     </div>
                     <div class="drag-drop-container">
                         <div class="drop-column">
                             <h4>SIFAT MUSTAHIL</h4>
-                            <div class="draggable-items" id="drag-items"></div>
+                            <div id="drag-items"></div>
                         </div>
                         <div class="drop-column">
-                            <h4>ARTI / MAKNA</h4>
-                            <div class="droppable-targets" id="drop-targets"></div>
+                            <h4>MAKNA / ARTI</h4>
+                            <div id="drop-targets"></div>
                         </div>
                     </div>
-                    <button class="btn" id="check-drag-btn" style="margin-top: 20px; padding: 12px 28px; font-size: 1rem;">SELESAI & PERIKSA</button>
+                    <button class="btn" id="check-drag-btn" style="margin-top:15px;">SELESAI & PERIKSA</button>
                 `;
 
-                const allPairs20 = [
-                    [
-                        { id: '1', sifat: 'Adam', arti: 'Tiada' },
-                        { id: '2', sifat: 'Huduts', arti: 'Ada yang mendahului' },
-                        { id: '3', sifat: 'Fana', arti: 'Musnah' },
-                        { id: '4', sifat: 'Mumatsalatu lil hawaditsi', arti: 'Ada yang menyamai' },
-                        { id: '5', sifat: 'Ihtiyaju lighairihi', arti: 'Memerlukan yang lain' }
-                    ],
-                    [
-                        { id: '6', sifat: 'Ta’adud', arti: 'Berbilang' },
-                        { id: '7', sifat: 'Ajzun', arti: 'Lemah' },
-                        { id: '8', sifat: 'Karahah', arti: 'Terpaksa' },
-                        { id: '9', sifat: 'Jahlun', arti: 'Bodoh' },
-                        { id: '10', sifat: 'Mautun', arti: 'Mati' }
-                    ],
-                    [
-                        { id: '11', sifat: 'Shamamun', arti: 'Tuli' },
-                        { id: '12', sifat: 'Ama', arti: 'Buta' },
-                        { id: '13', sifat: 'Bakamun', arti: 'Bisu' },
-                        { id: '14', sifat: 'Ajizan', arti: 'Zat yang lemah' },
-                        { id: '15', sifat: 'Karihan', arti: 'Zat yang terpaksa' }
-                    ],
-                    [
-                        { id: '16', sifat: 'Jahilan', arti: 'Zat yang sangat bodoh' },
-                        { id: '17', sifat: 'Mayyitan', arti: 'Zat yang mati' },
-                        { id: '18', sifat: 'Ashamma', arti: 'Zat yang tuli' },
-                        { id: '19', sifat: 'A’ma', arti: 'Zat yang buta' },
-                        { id: '20', sifat: 'Abkama', arti: 'Zat yang bisu' }
-                    ]
+                const dataPairs = [
+                    [ {id:'1', s:'Adam', a:'Tiada'}, {id:'2', s:'Huduts', a:'Baru / Ada yang mendahului'}, {id:'3', s:'Fana', a:'Musnah'} ],
+                    [ {id:'4', s:'Ajzun', a:'Lemah'}, {id:'5', s:'Jahlun', a:'Bodoh'}, {id:'6', s:'Mautun', a:'Mati'} ],
+                    [ {id:'7', s:'Shamamun', a:'Tuli'}, {id:'8', s:'Ama', a:'Buta'}, {id:'9', s:'Bakamun', a:'Bisu'} ],
+                    [ {id:'10', s:'Ta’adud', a:'Berbilang'}, {id:'11', s:'Karahah', a:'Terpaksa'}, {id:'12', s:'Ajizan', a:'Zat yang lemah'} ]
                 ];
 
-                const pairs = allPairs20[gameState.mission2Round - 1];
-                let shuffledSifat = [...pairs].sort(() => Math.random() - 0.5);
-                let shuffledArti = [...pairs].sort(() => Math.random() - 0.5);
+                const currentSet = dataPairs[(gameState.mission2Round - 1) % dataPairs.length];
+                let shuffledSifat = [...currentSet].sort(() => Math.random() - 0.5);
+                let shuffledArti = [...currentSet].sort(() => Math.random() - 0.5);
 
-                const dragItemsEl = document.getElementById('drag-items');
-                const dropTargetsEl = document.getElementById('drop-targets');
+                const dragEl = document.getElementById('drag-items');
+                const dropEl = document.getElementById('drop-targets');
 
                 shuffledSifat.forEach(p => {
                     const item = document.createElement('div');
                     item.className = 'drag-item';
                     item.draggable = true;
-                    item.textContent = p.sifat;
+                    item.textContent = p.s;
                     item.dataset.id = p.id;
-
-                    item.addEventListener('dragstart', (e) => {
-                        e.dataTransfer.setData('text/plain', p.id);
-                        item.classList.add('dragging');
-                    });
-                    item.addEventListener('dragend', () => item.classList.remove('dragging'));
-                    dragItemsEl.appendChild(item);
+                    item.ondragstart = (e) => e.dataTransfer.setData('text/plain', p.id);
+                    dragEl.appendChild(item);
                 });
 
                 shuffledArti.forEach(p => {
                     const target = document.createElement('div');
                     target.className = 'drop-target';
                     target.dataset.id = p.id;
-                    target.innerHTML = `<span>${p.arti}</span><small style="color:#94a3b8">Letakkan di sini</small>`;
+                    target.innerHTML = `<span>${p.a}</span><small style="color:#64748b">Drop di sini</small>`;
 
-                    target.addEventListener('dragover', (e) => {
-                        e.preventDefault();
-                        target.classList.add('drag-over');
-                    });
-                    target.addEventListener('dragleave', () => target.classList.remove('drag-over'));
-                    target.addEventListener('drop', (e) => {
+                    target.ondragover = (e) => { e.preventDefault(); target.classList.add('drag-over'); };
+                    target.ondragleave = () => target.classList.remove('drag-over');
+                    target.ondrop = (e) => {
                         e.preventDefault();
                         target.classList.remove('drag-over');
-                        const draggedId = e.dataTransfer.getData('text/plain');
-                        const draggedEl = document.querySelector(`[data-id='${draggedId}'].drag-item`);
-
-                        target.innerHTML = `<span>${p.arti}</span><strong style="color:#34d399">${draggedEl.textContent}</strong>`;
-                        target.dataset.matchedId = draggedId;
-                        target.classList.add('matched');
-                        draggedEl.style.display = 'none';
-                    });
-
-                    dropTargetsEl.appendChild(target);
+                        const id = e.dataTransfer.getData('text/plain');
+                        const dragged = document.querySelector(`.drag-item[data-id='${id}']`);
+                        if (dragged) {
+                            target.innerHTML = `<span>${p.a}</span><strong style="color:#34d399">${dragged.textContent}</strong>`;
+                            target.dataset.matchedId = id;
+                            dragged.style.display = 'none';
+                        }
+                    };
+                    dropEl.appendChild(target);
                 });
 
-                let mission2Finished = false;
-
-                const evaluateDrag = () => {
-                    if (mission2Finished) return;
-                    mission2Finished = true;
+                let done = false;
+                const evalDrag = () => {
+                    if (done) return;
+                    done = true;
                     stopTimer();
 
-                    let allCorrect = true;
+                    let correctCount = 0;
                     document.querySelectorAll('.drop-target').forEach(t => {
-                        if (t.dataset.matchedId !== t.dataset.id) allCorrect = false;
+                        if (t.dataset.matchedId === t.dataset.id) correctCount++;
                     });
 
-                    if (allCorrect) {
+                    if (correctCount === currentSet.length) {
                         playSound('correct');
-                        showFeedback(true, `Kelompok ${gameState.selectedTeam} Berhasil! +10 Poin`);
+                        showFeedback(true, `Sempurna! +15 Poin`);
                         triggerConfetti();
-                        if (gameState.selectedTeam === 'A') {
-                            gameState.scoreA += 10;
-                            gameState.correctA++;
-                            gameState.ropePosition = Math.max(5, gameState.ropePosition - 8);
-                        } else {
-                            gameState.scoreB += 10;
-                            gameState.correctB++;
-                            gameState.ropePosition = Math.min(95, gameState.ropePosition + 8);
+                        activeTeam.score += 15;
+                        activeTeam.correct++;
+                        if (gameState.mode === 'group' && gameState.groupType === 'tug_of_war') {
+                            if (gameState.activeTeamIndex === 0) gameState.ropePosition = Math.max(5, gameState.ropePosition - 10);
+                            else gameState.ropePosition = Math.min(95, gameState.ropePosition + 10);
                         }
                     } else {
                         playSound('incorrect');
-                        showFeedback(false, `Waktu Habis / Susunan Belum Tepat!`);
-                        if (gameState.selectedTeam === 'A') gameState.incorrectA++;
-                        else gameState.incorrectB++;
+                        showFeedback(false, `Ada Pasangan yang Salah!`);
+                        activeTeam.incorrect++;
                     }
 
                     updateUI();
                     setTimeout(() => {
                         gameState.mission2Round++;
-                        if (gameState.mission2Round > 4) {
-                            gameState.currentMission = 3;
-                            loadMission();
-                        } else {
-                            loadMission2();
-                        }
-                    }, 2000);
+                        if (gameState.mission2Round > 4) { gameState.currentMission = 3; loadMission(); }
+                        else { loadMission2(); }
+                    }, 1800);
                 };
 
-                currentTimerAction = evaluateDrag;
-                startTimer(90, currentTimerAction);
-
-                document.getElementById('check-drag-btn').addEventListener('click', evaluateDrag);
+                startTimer(60, evalDrag);
+                document.getElementById('check-drag-btn').onclick = evalDrag;
             });
         }
 
-        /* MISSION 3: MENYUSUN KATA (Timer 30 detik) */
-        const scrambleWordsMustahil20 = [
-            { word: "ADAM", clue: "Sifat mustahil: Tiada" },
-            { word: "FANA", clue: "Sifat mustahil: Musnah" },
-            { word: "AJZUN", clue: "Sifat mustahil: Lemah" },
-            { word: "JAHLUN", clue: "Sifat mustahil: Bodoh" },
-            { word: "MAUTUN", clue: "Sifat mustahil: Mati" },
-            { word: "TAADUD", clue: "Sifat mustahil: Berbilang" }
+        /* MISI 3: MENYUSUN KATA */
+        const scrambleWords = [
+            { w: "ADAM", c: "Sifat mustahil: Tiada" },
+            { w: "FANA", c: "Sifat mustahil: Musnah" },
+            { w: "AJZUN", c: "Sifat mustahil: Lemah" },
+            { w: "JAHLUN", c: "Sifat mustahil: Bodoh" },
+            { w: "MAUTUN", c: "Sifat mustahil: Mati" },
+            { w: "TAADUD", c: "Sifat mustahil: Berbilang" }
         ];
 
         function loadMission3() {
             promptTeamTurn(() => {
-                const currentWordObj = scrambleWordsMustahil20[gameState.mission3Count];
-                const targetWord = currentWordObj.word;
-                const scrambledLetters = targetWord.split('').sort(() => Math.random() - 0.5);
+                const activeTeam = gameState.teams[gameState.activeTeamIndex];
+                const currentObj = scrambleWords[gameState.mission3Count];
+                const target = currentObj.w;
+                const pool = target.split('').sort(() => Math.random() - 0.5);
 
                 gameContainer.innerHTML = `
                     <div class="scramble-box">
-                        <div class="mission-title" style="margin-bottom: 8px;">
-                            <h3>🔤 MISI 3: MENYUSUN KATA (Kelompok ${gameState.selectedTeam})</h3>
+                        <div class="mission-title">
+                            <h3>🔤 MISI 3: MENYUSUN KATA (${activeTeam.name})</h3>
                         </div>
-                        <div class="scramble-clue">${currentWordObj.clue}</div>
-                        <p style="font-size: 0.8rem; color:#94a3b8; margin-bottom:10px;">(Klik huruf di kotak jawaban untuk mengembalikannya)</p>
+                        <div style="color:#fbbf24; font-weight:600; margin-bottom:12px;">${currentObj.c}</div>
                         <div class="answer-slots" id="answer-slots">
-                            ${targetWord.split('').map(() => `<div class="answer-slot">_</div>`).join('')}
+                            ${target.split('').map(() => `<div class="answer-slot">_</div>`).join('')}
                         </div>
                         <div class="letter-pool" id="letter-pool">
-                            ${scrambledLetters.map((l, idx) => `<div class="letter-tile" data-idx="${idx}" data-letter="${l}">${l}</div>`).join('')}
+                            ${pool.map((l, i) => `<div class="letter-tile" data-idx="${i}" data-letter="${l}">${l}</div>`).join('')}
                         </div>
-                        <button class="btn" id="check-scramble-btn" style="padding: 12px 28px; font-size: 1rem;">CEK JAWABAN</button>
+                        <button class="btn" id="check-scramble-btn">PERIKSA KATA</button>
                     </div>
                 `;
 
@@ -1901,330 +1334,371 @@
                 const tiles = document.querySelectorAll('.letter-tile');
 
                 tiles.forEach(tile => {
-                    tile.addEventListener('click', () => {
+                    tile.onclick = () => {
                         if (tile.classList.contains('used')) return;
-                        const letter = tile.dataset.letter;
-                        const emptySlotIdx = Array.from(slots).findIndex(s => s.textContent === '_');
-                        if (emptySlotIdx !== -1) {
-                            slots[emptySlotIdx].textContent = letter;
-                            slots[emptySlotIdx].dataset.tileIdx = tile.dataset.idx;
+                        const empty = Array.from(slots).find(s => s.textContent === '_');
+                        if (empty) {
+                            empty.textContent = tile.dataset.letter;
+                            empty.dataset.tileIdx = tile.dataset.idx;
                             tile.classList.add('used');
                         }
-                    });
+                    };
                 });
 
-                slots.forEach((slot) => {
-                    slot.addEventListener('click', () => {
+                slots.forEach(slot => {
+                    slot.onclick = () => {
                         if (slot.textContent !== '_') {
-                            const tileIdx = slot.dataset.tileIdx;
-                            const tile = document.querySelector(`.letter-tile[data-idx='${tileIdx}']`);
-                            if (tile) tile.classList.remove('used');
+                            const tIdx = slot.dataset.tileIdx;
+                            const t = document.querySelector(`.letter-tile[data-idx='${tIdx}']`);
+                            if (t) t.classList.remove('used');
                             slot.textContent = '_';
                             delete slot.dataset.tileIdx;
                         }
-                    });
+                    };
                 });
 
-                let finishedMission3 = false;
-
-                const evaluateScramble = () => {
-                    if (finishedMission3) return;
-                    finishedMission3 = true;
+                let done = false;
+                const evalScramble = () => {
+                    if (done) return;
+                    done = true;
                     stopTimer();
 
-                    let formedWord = Array.from(slots).map(s => s.textContent === '_' ? '' : s.textContent).join('');
-
-                    if (formedWord === targetWord) {
+                    const word = Array.from(slots).map(s => s.textContent === '_' ? '' : s.textContent).join('');
+                    if (word === target) {
                         playSound('correct');
-                        showFeedback(true, `Kelompok ${gameState.selectedTeam} Benar! +10 Poin`);
+                        showFeedback(true, `Kata Tepat! +10 Poin`);
                         triggerConfetti();
-                        if (gameState.selectedTeam === 'A') {
-                            gameState.scoreA += 10;
-                            gameState.correctA++;
-                            gameState.ropePosition = Math.max(5, gameState.ropePosition - 8);
-                        } else {
-                            gameState.scoreB += 10;
-                            gameState.correctB++;
-                            gameState.ropePosition = Math.min(95, gameState.ropePosition + 8);
-                        }
+                        activeTeam.score += 10;
+                        activeTeam.correct++;
                     } else {
                         playSound('incorrect');
-                        showFeedback(false, `Waktu Habis / Susunan Kata Belum Tepat!`);
-                        if (gameState.selectedTeam === 'A') gameState.incorrectA++;
-                        else gameState.incorrectB++;
+                        showFeedback(false, `Susunan Kata Belum Tepat!`);
+                        activeTeam.incorrect++;
                     }
 
                     updateUI();
                     setTimeout(() => {
                         gameState.mission3Count++;
-                        if (gameState.mission3Count >= 6) {
-                            gameState.currentMission = 4;
-                            loadMission();
-                        } else {
-                            loadMission3();
-                        }
-                    }, 2000);
+                        if (gameState.mission3Count >= 6) { gameState.currentMission = 4; loadMission(); }
+                        else { loadMission3(); }
+                    }, 1800);
                 };
 
-                currentTimerAction = evaluateScramble;
-                startTimer(30, currentTimerAction);
-
-                document.getElementById('check-scramble-btn').addEventListener('click', evaluateScramble);
+                startTimer(30, evalScramble);
+                document.getElementById('check-scramble-btn').onclick = evalScramble;
             });
         }
 
-        /* MISSION 4: KOTAK MISTERI */
+        /* MISI 4: KOTAK MISTERI */
         function loadMission4() {
             stopTimer();
             gameContainer.innerHTML = `
                 <div class="mission-title">
                     <h3>🎁 MISI 4: KOTAK MISTERI MUSTAHIL</h3>
-                    <p>Pilih kotak bernomor untuk membongkar pertanyaan rahasia 20 Sifat Mustahil!</p>
+                    <p>Pilih kotak bernomor untuk menjawab soal rahasia!</p>
                 </div>
                 <div class="mystery-grid" id="mystery-grid"></div>
             `;
 
-            const mysteryGrid = document.getElementById('mystery-grid');
+            const grid = document.getElementById('mystery-grid');
             for (let i = 1; i <= 10; i++) {
                 const box = document.createElement('div');
                 box.className = `mystery-box ${gameState.mission4Opened.includes(i) ? 'opened' : ''}`;
-                box.innerHTML = `
-                    <span class="box-num">${i < 10 ? '0' + i : i}</span>
-                    <span class="box-label">Kotak</span>
-                `;
+                box.innerHTML = `<span style="font-size:1.2rem; font-weight:800;">${i < 10 ? '0' + i : i}</span>`;
 
                 if (!gameState.mission4Opened.includes(i)) {
-                    box.addEventListener('click', () => {
+                    box.onclick = () => {
                         promptTeamTurn(() => {
                             gameState.mission4Opened.push(i);
-                            const qObj = shuffledQuestions[(i + 2) % shuffledQuestions.length];
+                            const qObj = shuffledQuestions[(i + 3) % shuffledQuestions.length];
                             loadQuestionModal(qObj, () => {
-                                if (gameState.mission4Opened.length >= 4) {
-                                    gameState.currentMission = 5;
-                                    loadMission();
-                                } else {
-                                    loadMission4();
-                                }
+                                if (gameState.mission4Opened.length >= 4) { gameState.currentMission = 5; loadMission(); }
+                                else { loadMission4(); }
                             });
                         });
-                    });
+                    };
                 }
-                mysteryGrid.appendChild(box);
+                grid.appendChild(box);
             }
         }
 
-        /* MISSION 5: MENHUBUNGKAN KATA (Timer 30 detik) */
+        /* MISI 5: MENGHUBUNGKAN KATA */
         function loadMission5() {
-            gameState.selectedTeam = (gameState.mission5Round % 2 !== 0) ? 'A' : 'B';
-
-            gameContainer.innerHTML = `
-                <div class="mission-title">
-                    <h3>🔗 MISI 5: MENGHUBUNGKAN KATA & ARTI (Putaran ${gameState.mission5Round}/4 - Kelompok ${gameState.selectedTeam})</h3>
-                    <p>Klik satu Sifat Mustahil di kiri, lalu klik Arti yang tepat di kanan untuk menghubungkan!</p>
-                </div>
-                <div class="connect-container" id="connect-container">
-                    <svg id="connect-svg"></svg>
-                    <div class="connect-column" id="left-column">
-                        <h4 style="color:#fbbf24; text-align:center; margin-bottom:5px;">Sifat Mustahil</h4>
+            promptTeamTurn(() => {
+                const activeTeam = gameState.teams[gameState.activeTeamIndex];
+                gameContainer.innerHTML = `
+                    <div class="mission-title">
+                        <h3>🔗 MISI 5: MENGHUBUNGKAN KATA (${activeTeam.name})</h3>
+                        <p>Klik sifat di kiri, lalu klik makna yang sesuai di kanan!</p>
                     </div>
-                    <div class="connect-column" id="right-column">
-                        <h4 style="color:#fbbf24; text-align:center; margin-bottom:5px;">Arti / Makna</h4>
+                    <div class="connect-container" id="connect-container">
+                        <svg id="connect-svg"></svg>
+                        <div class="connect-column" id="left-col"></div>
+                        <div class="connect-column" id="right-col"></div>
                     </div>
-                </div>
-                <button class="btn" id="check-connect-btn" style="margin-top:25px; padding:12px 28px; font-size:1rem;" disabled>SELESAI & PERIKSA</button>
-            `;
+                    <button class="btn" id="check-connect-btn" style="margin-top:20px;" disabled>SELESAI & PERIKSA</button>
+                `;
 
-            const setsConnect20 = [
-                [{ id: '1', left: 'Adam', right: 'Tiada' }, { id: '2', left: 'Huduts', right: 'Ada yang mendahului' }],
-                [{ id: '3', left: 'Fana', right: 'Musnah' }, { id: '4', left: 'Mumatsalatu lil hawaditsi', right: 'Ada yang menyamai' }],
-                [{ id: '5', left: 'Ajzun', right: 'Lemah' }, { id: '6', left: 'Karahah', right: 'Terpaksa' }],
-                [{ id: '7', left: 'Mautun', right: 'Mati' }, { id: '8', left: 'Shamamun', right: 'Tuli' }]
-            ];
+                const pairsList = [
+                    [{id:'1', l:'Adam', r:'Tiada'}, {id:'2', l:'Fana', r:'Musnah'}],
+                    [{id:'3', l:'Ajzun', r:'Lemah'}, {id:'4', l:'Jahlun', r:'Bodoh'}],
+                    [{id:'5', l:'Mautun', r:'Mati'}, {id:'6', l:'Ama', r:'Buta'}],
+                    [{id:'7', l:'Shamamun', r:'Tuli'}, {id:'8', l:'Bakamun', r:'Bisu'}]
+                ];
 
-            const pairsToConnect = setsConnect20[gameState.mission5Round - 1];
+                const pairs = pairsList[(gameState.mission5Round - 1) % pairsList.length];
+                let shuffledL = [...pairs].sort(() => Math.random() - 0.5);
+                let shuffledR = [...pairs].sort(() => Math.random() - 0.5);
 
-            let shuffledLeft = [...pairsToConnect].sort(() => Math.random() - 0.5);
-            let shuffledRight = [...pairsToConnect].sort(() => Math.random() - 0.5);
+                const leftCol = document.getElementById('left-col');
+                const rightCol = document.getElementById('right-col');
+                const svg = document.getElementById('connect-svg');
 
-            const leftCol = document.getElementById('left-column');
-            const rightCol = document.getElementById('right-column');
-            const svg = document.getElementById('connect-svg');
+                let selectedLeft = null;
+                let connections = {};
 
-            let selectedLeft = null;
-            let connections = {};
-
-            shuffledLeft.forEach(p => {
-                const div = document.createElement('div');
-                div.className = 'connect-item';
-                div.textContent = p.left;
-                div.dataset.id = p.id;
-                div.dataset.side = 'left';
-                div.addEventListener('click', () => {
-                    if (div.classList.contains('connected')) return;
-                    document.querySelectorAll('#left-column .connect-item').forEach(el => el.classList.remove('selected'));
-                    div.classList.add('selected');
-                    selectedLeft = p.id;
+                shuffledL.forEach(p => {
+                    const div = document.createElement('div');
+                    div.className = 'connect-item';
+                    div.textContent = p.l;
+                    div.dataset.id = p.id;
+                    div.onclick = () => {
+                        if (div.classList.contains('connected')) return;
+                        document.querySelectorAll('#left-col .connect-item').forEach(el => el.classList.remove('selected'));
+                        div.classList.add('selected');
+                        selectedLeft = p.id;
+                    };
+                    leftCol.appendChild(div);
                 });
-                leftCol.appendChild(div);
-            });
 
-            shuffledRight.forEach(p => {
-                const div = document.createElement('div');
-                div.className = 'connect-item';
-                div.textContent = p.right;
-                div.dataset.id = p.id;
-                div.dataset.side = 'right';
-                div.addEventListener('click', () => {
-                    if (!selectedLeft) return;
-                    if (Object.values(connections).includes(p.id)) return;
+                shuffledR.forEach(p => {
+                    const div = document.createElement('div');
+                    div.className = 'connect-item';
+                    div.textContent = p.r;
+                    div.dataset.id = p.id;
+                    div.onclick = () => {
+                        if (!selectedLeft) return;
+                        connections[selectedLeft] = p.id;
 
-                    connections[selectedLeft] = p.id;
+                        const lEl = document.querySelector(`#left-col [data-id='${selectedLeft}']`);
+                        lEl.classList.remove('selected');
+                        lEl.classList.add('connected');
+                        div.classList.add('connected');
 
-                    const leftEl = document.querySelector(`#left-column [data-id='${selectedLeft}']`);
-                    leftEl.classList.remove('selected');
-                    leftEl.classList.add('connected');
-                    div.classList.add('connected');
+                        selectedLeft = null;
+                        redraw();
 
-                    selectedLeft = null;
-                    redrawLines();
-
-                    if (Object.keys(connections).length === pairsToConnect.length) {
-                        document.getElementById('check-connect-btn').removeAttribute('disabled');
-                    }
+                        if (Object.keys(connections).length === pairs.length) {
+                            document.getElementById('check-connect-btn').removeAttribute('disabled');
+                        }
+                    };
+                    rightCol.appendChild(div);
                 });
-                rightCol.appendChild(div);
+
+                function redraw() {
+                    svg.innerHTML = '';
+                    const cRect = document.getElementById('connect-container').getBoundingClientRect();
+                    for (let lId in connections) {
+                        let rId = connections[lId];
+                        let lEl = document.querySelector(`#left-col [data-id='${lId}']`);
+                        let rEl = document.querySelector(`#right-col [data-id='${rId}']`);
+                        let lR = lEl.getBoundingClientRect();
+                        let rR = rEl.getBoundingClientRect();
+
+                        let line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                        line.setAttribute('x1', lR.right - cRect.left);
+                        line.setAttribute('y1', lR.top + lR.height/2 - cRect.top);
+                        line.setAttribute('x2', rR.left - cRect.left);
+                        line.setAttribute('y2', rR.top + rR.height/2 - cRect.top);
+                        line.setAttribute('stroke', '#34d399');
+                        line.setAttribute('stroke-width', '4');
+                        svg.appendChild(line);
+                    }
+                }
+
+                let done = false;
+                const evalConnect = () => {
+                    if (done) return;
+                    done = true;
+                    stopTimer();
+
+                    let correct = true;
+                    for (let lId in connections) {
+                        if (lId !== connections[lId]) correct = false;
+                    }
+
+                    if (correct && Object.keys(connections).length === pairs.length) {
+                        playSound('correct');
+                        showFeedback(true, `Hubungan Tepat! +15 Poin`);
+                        triggerConfetti();
+                        activeTeam.score += 15;
+                        activeTeam.correct++;
+                    } else {
+                        playSound('incorrect');
+                        showFeedback(false, `Pasangan Kurang Tepat!`);
+                        activeTeam.incorrect++;
+                    }
+
+                    updateUI();
+                    setTimeout(() => {
+                        gameState.mission5Round++;
+                        if (gameState.mission5Round > 4) { endGame(); }
+                        else { loadMission5(); }
+                    }, 1800);
+                };
+
+                startTimer(30, evalConnect);
+                document.getElementById('check-connect-btn').onclick = evalConnect;
             });
-
-            function redrawLines() {
-                svg.innerHTML = '';
-                const containerRect = document.getElementById('connect-container').getBoundingClientRect();
-
-                for (let lId in connections) {
-                    let rId = connections[lId];
-                    let lEl = document.querySelector(`#left-column [data-id='${lId}']`);
-                    let rEl = document.querySelector(`#right-column [data-id='${rId}']`);
-
-                    let lRect = lEl.getBoundingClientRect();
-                    let rRect = rEl.getBoundingClientRect();
-
-                    let x1 = lRect.right - containerRect.left;
-                    let y1 = lRect.top + lRect.height / 2 - containerRect.top;
-                    let x2 = rRect.left - containerRect.left;
-                    let y2 = rRect.top + rRect.height / 2 - containerRect.top;
-
-                    let line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-                    line.setAttribute('x1', x1);
-                    line.setAttribute('y1', y1);
-                    line.setAttribute('x2', x2);
-                    line.setAttribute('y2', y2);
-                    line.setAttribute('stroke', '#34d399');
-                    line.setAttribute('stroke-width', '4');
-                    svg.appendChild(line);
-                }
-            }
-
-            let mission5Finished = false;
-
-            const evaluateConnect = () => {
-                if (mission5Finished) return;
-                mission5Finished = true;
-                stopTimer();
-
-                let allCorrect = true;
-                for (let lId in connections) {
-                    if (lId !== connections[lId]) allCorrect = false;
-                }
-
-                if (Object.keys(connections).length < pairsToConnect.length) {
-                    allCorrect = false;
-                }
-
-                if (allCorrect) {
-                    playSound('correct');
-                    showFeedback(true, `Kelompok ${gameState.selectedTeam} Benar! +15 Poin`);
-                    triggerConfetti();
-                    if (gameState.selectedTeam === 'A') {
-                        gameState.scoreA += 15;
-                        gameState.correctA++;
-                        gameState.ropePosition = Math.max(5, gameState.ropePosition - 10);
-                    } else {
-                        gameState.scoreB += 15;
-                        gameState.correctB++;
-                        gameState.ropePosition = Math.min(95, gameState.ropePosition + 10);
-                    }
-                } else {
-                    playSound('incorrect');
-                    showFeedback(false, `Waktu Habis / Ada pasangan garis yang kurang tepat!`);
-                    if (gameState.selectedTeam === 'A') gameState.incorrectA++;
-                    else gameState.incorrectB++;
-                }
-
-                updateUI();
-                setTimeout(() => {
-                    gameState.mission5Round++;
-                    if (gameState.mission5Round > 4) {
-                        endGame();
-                    } else {
-                        loadMission5();
-                    }
-                }, 2000);
-            };
-
-            currentTimerAction = evaluateConnect;
-            startTimer(30, currentTimerAction);
-
-            document.getElementById('check-connect-btn').addEventListener('click', evaluateConnect);
         }
 
-        /* END GAME */
+        /* END GAME & SAVING SCORES */
         function endGame() {
             stopTimer();
             playSound('win');
             triggerConfetti();
 
-            let winnerText = "";
-            if (gameState.scoreA > gameState.scoreB) {
-                winnerText = "🎉 SELAMAT! KELOMPOK A MENJADI PEMENANG!";
-            } else if (gameState.scoreB > gameState.scoreA) {
-                winnerText = "🎉 SELAMAT! KELOMPOK B MENJADI PEMENANG!";
+            // Save to LocalStorage for Teacher Dashboard
+            saveResultToStorage();
+
+            const winTitle = document.getElementById('winner-title');
+            const winSub = document.getElementById('winner-subtitle');
+            const statsContainer = document.getElementById('final-stats-container');
+
+            statsContainer.innerHTML = '';
+
+            if (gameState.mode === 'solo') {
+                const score = gameState.teams[0].score;
+                winTitle.textContent = `SELAMAT, ${gameState.studentName.toUpperCase()}!`;
+                winSub.textContent = `Kelas: ${gameState.studentClass} | Total Skor Akhir: ${score} Poin`;
+                statsContainer.innerHTML = `
+                    <div style="font-size:1.1rem; color:#34d399; font-weight:700; margin-bottom:8px;">
+                        Status: ${score >= 70 ? 'LULUS KKTP (Tuntas)' : 'Perlu Remedial'}
+                    </div>
+                    <p>Jawaban Benar: ${gameState.teams[0].correct} | Jawaban Salah: ${gameState.teams[0].incorrect}</p>
+                `;
             } else {
-                winnerText = "🤝 PERMAINAN SERI (DRAW)!";
+                // Find Winner
+                let sorted = [...gameState.teams].sort((a,b) => b.score - a.score);
+                winTitle.textContent = `🏆 ${sorted[0].name} MENANG!`;
+                winSub.textContent = `Pemenang Kompetisi 20 Sifat Mustahil Allah`;
+
+                sorted.forEach(t => {
+                    const row = document.createElement('div');
+                    row.style.display = 'flex';
+                    row.style.justifyContent = 'space-between';
+                    row.style.padding = '8px 0';
+                    row.style.borderBottom = '1px solid rgba(255,255,255,0.1)';
+                    row.innerHTML = `<span><strong>${t.name}</strong> (Benar: ${t.correct})</span><span style="color:#fbbf24; font-weight:700;">${t.score} Poin</span>`;
+                    statsContainer.appendChild(row);
+                });
             }
 
-            document.getElementById('winner-title').textContent = winnerText;
-            document.getElementById('final-score-a').textContent = `${gameState.scoreA} Poin`;
-            document.getElementById('final-score-b').textContent = `${gameState.scoreB} Poin`;
-            document.getElementById('stats-correct-a').textContent = `Benar: ${gameState.correctA} | Salah: ${gameState.incorrectA}`;
-            document.getElementById('stats-correct-b').textContent = `Benar: ${gameState.correctB} | Salah: ${gameState.incorrectB}`;
-
-            lifelineBar.style.display = 'none';
             switchScreen(winScreen);
         }
 
-        /* CONFETTI EFFECT */
+        function saveResultToStorage() {
+            let records = JSON.parse(localStorage.getItem('mustahil_20_records') || '[]');
+            const now = new Date().toLocaleString('id-ID');
+
+            if (gameState.mode === 'solo') {
+                records.push({
+                    name: gameState.studentName,
+                    class: gameState.studentClass,
+                    type: 'Individu',
+                    score: gameState.teams[0].score,
+                    correct: gameState.teams[0].correct,
+                    incorrect: gameState.teams[0].incorrect,
+                    date: now
+                });
+            } else {
+                gameState.teams.forEach(t => {
+                    records.push({
+                        name: t.name,
+                        class: `Kelompok (${gameState.groupType})`,
+                        type: 'Kelompok',
+                        score: t.score,
+                        correct: t.correct,
+                        incorrect: t.incorrect,
+                        date: now
+                    });
+                });
+            }
+
+            localStorage.setItem('mustahil_20_records', JSON.stringify(records));
+        }
+
+        /* TEACHER DASHBOARD LOGIC */
+        function renderTeacherDashboard() {
+            const body = document.getElementById('teacher-table-body');
+            body.innerHTML = '';
+            let records = JSON.parse(localStorage.getItem('mustahil_20_records') || '[]');
+
+            if (records.length === 0) {
+                body.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#94a3b8;">Belum ada data nilai tersimpan.</td></tr>`;
+                return;
+            }
+
+            records.forEach((r, idx) => {
+                const tr = document.createElement('tr');
+                const isPass = r.score >= 70;
+                tr.innerHTML = `
+                    <td>${idx + 1}</td>
+                    <td><strong>${r.name}</strong></td>
+                    <td>${r.class}</td>
+                    <td style="color:#fbbf24; font-weight:700;">${r.score}</td>
+                    <td>${r.correct} / ${r.incorrect}</td>
+                    <td><span style="color:${isPass ? '#34d399' : '#f87171'}; font-weight:600;">${isPass ? 'TUNTAS' : 'REMEDIAL'}</span></td>
+                    <td><small style="color:#94a3b8;">${r.date}</small></td>
+                `;
+                body.appendChild(tr);
+            });
+        }
+
+        document.getElementById('export-data-btn').onclick = () => {
+            let records = JSON.parse(localStorage.getItem('mustahil_20_records') || '[]');
+            if (records.length === 0) { alert("Tidak ada data untuk diekspor!"); return; }
+
+            let csvContent = "data:text/csv;charset=utf-8,No,Nama/Kelompok,Kelas/Tipe,Skor,Benar,Salah,Tanggal\n";
+            records.forEach((r, i) => {
+                csvContent += `${i+1},"${r.name}","${r.class}",${r.score},${r.correct},${r.incorrect},"${r.date}"\n`;
+            });
+
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `Rekap_Nilai_20_Sifat_Mustahil_${new Date().toISOString().slice(0,10)}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        };
+
+        document.getElementById('clear-data-btn').onclick = () => {
+            if (confirm("Apakah Anda yakin ingin menghapus semua rekap nilai siswa?")) {
+                localStorage.removeItem('mustahil_20_records');
+                renderTeacherDashboard();
+            }
+        };
+
+        /* CONFETTI ANIMATION */
         const canvas = document.getElementById('confetti-canvas');
         const ctx = canvas.getContext('2d');
-        let confettiParticles = [];
+        let particles = [];
 
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resizeCanvas);
+        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.onresize = resizeCanvas;
         resizeCanvas();
 
         function triggerConfetti() {
-            confettiParticles = [];
-            for (let i = 0; i < 150; i++) {
-                confettiParticles.push({
+            particles = [];
+            for (let i = 0; i < 120; i++) {
+                particles.push({
                     x: Math.random() * canvas.width,
                     y: Math.random() * canvas.height - canvas.height,
-                    r: Math.random() * 6 + 4,
-                    d: Math.random() * 50 + 10,
-                    color: ['#f87171', '#60a5fa', '#fbbf24', '#f472b6', '#34d399'][Math.floor(Math.random() * 5)],
-                    tilt: Math.random() * 10 - 10,
-                    tiltAngleIncremental: Math.random() * 0.07 + 0.05,
-                    tiltAngle: 0
+                    r: Math.random() * 6 + 3,
+                    color: ['#f87171', '#60a5fa', '#fbbf24', '#34d399', '#a78bfa'][Math.floor(Math.random() * 5)],
+                    vy: Math.random() * 4 + 2,
+                    vx: Math.random() * 2 - 1
                 });
             }
             requestAnimationFrame(drawConfetti);
@@ -2232,26 +1706,16 @@
 
         function drawConfetti() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-            confettiParticles.forEach((p, index) => {
+            particles.forEach((p, i) => {
                 ctx.beginPath();
-                ctx.lineWidth = p.r;
-                ctx.strokeStyle = p.color;
-                ctx.moveTo(p.x + p.tilt + p.r / 2, p.y);
-                ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r / 2);
-                ctx.stroke();
-
-                p.tiltAngle += p.tiltAngleIncremental;
-                p.y += (Math.cos(p.d) + 3 + p.r / 2) / 2;
-                p.x += Math.sin(p.tiltAngle);
-
-                if (p.y > canvas.height) {
-                    confettiParticles.splice(index, 1);
-                }
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.fill();
+                p.y += p.vy;
+                p.x += p.vx;
+                if (p.y > canvas.height) particles.splice(i, 1);
             });
-
-            if (confettiParticles.length > 0) {
-                requestAnimationFrame(drawConfetti);
-            }
+            if (particles.length > 0) requestAnimationFrame(drawConfetti);
         }
     </script>
 </body>
